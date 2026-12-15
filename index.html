@@ -14,6 +14,12 @@ button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color
 button.p{background:var(--pri);color:#fff;border-color:var(--pri)}button.on{border-color:var(--pri);color:var(--pri);font-weight:600}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mut{color:var(--mut);font-size:13px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+.nav button{flex:1;border:none;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 4px;color:var(--mut)}
+.nav button.on{color:var(--pri);font-weight:600;border:none}
+.dot{position:absolute;top:-6px;right:-12px;background:#e03131;color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;margin-top:2px}
 .tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--bd);font-size:12px}
 .qty{display:flex;align-items:center;gap:6px}.qty button{padding:4px 10px}
 input,select,textarea{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
@@ -53,12 +59,12 @@ bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল
 Received:"অর্ডার পেয়েছি",Preparing:"রান্না হচ্ছে",Ready:"খাবার রেডি",Delivered:"পরিবেশন হয়েছে",eta:"আনুমানিক সময়",min:"মিনিট",cash:"ক্যাশ",card:"কার্ড",
 payreq:"পেমেন্টের অনুরোধ গেছে। ওয়েটার আসছে।",none:"এখনো কোনো অর্ডার নেই",paid:"পেমেন্ট চাইছে",open:"আজকের হিসাব",orders:"অর্ডার",
 editmenu:"মেনু বদলান",newitem:"নতুন খাবার যোগ করুন",iname:"খাবারের নাম",price:"দাম",tables:"টেবিল ও QR",qr:"QR",dl:"QR ডাউনলোড",addt:"নতুন টেবিল যোগ করুন",seats:"সিট",
-closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।",printall:"সব টেবিলের QR কার্ড প্রিন্ট করুন",prnt:"প্রিন্ট",shopname:"রেস্টুরেন্টের নাম (কার্ডে ছাপা হবে)",toomany:"একবারে সর্বোচ্চ ৮ রকম খাবার অর্ডার করা যায়। কিছু কমিয়ে আবার চেষ্টা করুন।",stale:"মেনু বা দাম বদলেছে। পেজ রিফ্রেশ করে আবার অর্ডার দিন।",soldout:"শেষ",avail:"আছে",marksold:"শেষ করুন",markavail:"আবার চালু করুন",topsell:"সবচেয়ে বেশি বিক্রি",today2:"আজ",alltime:"সব সময়",pcs:"টা",nosales:"এখনো কোনো বিক্রি নেই",daily:"প্রতিদিনের হিসাব",thismonth:"এই মাসে মোট",tapdetail:"ট্যাপ করলে খাবারের হিসাব দেখুন",more:"আরও পুরোনো দিন দেখুন",orderlist:"এই দিনের অর্ডারগুলো",delday:"এই দিনের সব হিসাব মুছুন",delall:"সব হিসাব মুছুন",confone:"এই অর্ডারটা ({n} টাকা) মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confday:"এই দিনের {n}টা অর্ডার মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confall:"সব {n}টা অর্ডারের হিসাব মুছে ফেলবেন? চলমান অর্ডারও মুছে যাবে।",confall2:"সত্যিই নিশ্চিত? {n}টা অর্ডার চিরতরে মুছে যাবে, ফেরানো যাবে না।",thisweek:"এই সপ্তাহ",tapbar:"কোনো দিনের কলামে ট্যাপ করলে ওই দিনের হিসাব দেখা যাবে",morew:"আরও পুরোনো সপ্তাহ দেখুন",nosaleday:"এই দিন কোনো বিক্রি নেই"},
+closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।",printall:"সব টেবিলের QR কার্ড প্রিন্ট করুন",prnt:"প্রিন্ট",shopname:"রেস্টুরেন্টের নাম (কার্ডে ছাপা হবে)",toomany:"একবারে সর্বোচ্চ ৮ রকম খাবার অর্ডার করা যায়। কিছু কমিয়ে আবার চেষ্টা করুন।",stale:"মেনু বা দাম বদলেছে। পেজ রিফ্রেশ করে আবার অর্ডার দিন।",soldout:"শেষ",avail:"আছে",marksold:"শেষ করুন",markavail:"আবার চালু করুন",topsell:"সবচেয়ে বেশি বিক্রি",today2:"আজ",alltime:"সব সময়",pcs:"টা",nosales:"এখনো কোনো বিক্রি নেই",daily:"প্রতিদিনের হিসাব",thismonth:"এই মাসে মোট",tapdetail:"ট্যাপ করলে খাবারের হিসাব দেখুন",more:"আরও পুরোনো দিন দেখুন",orderlist:"এই দিনের অর্ডারগুলো",delday:"এই দিনের সব হিসাব মুছুন",delall:"সব হিসাব মুছুন",confone:"এই অর্ডারটা ({n} টাকা) মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confday:"এই দিনের {n}টা অর্ডার মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confall:"সব {n}টা অর্ডারের হিসাব মুছে ফেলবেন? চলমান অর্ডারও মুছে যাবে।",confall2:"সত্যিই নিশ্চিত? {n}টা অর্ডার চিরতরে মুছে যাবে, ফেরানো যাবে না।",thisweek:"এই সপ্তাহ",tapbar:"কোনো দিনের কলামে ট্যাপ করলে ওই দিনের হিসাব দেখা যাবে",morew:"আরও পুরোনো সপ্তাহ দেখুন",nosaleday:"এই দিন কোনো বিক্রি নেই",tabHome:"হোম",tabOrders:"অর্ডার",tabHistory:"হিস্টরি",tabMenu:"মেনু",subFood:"খাবার",subSettings:"সেটিং",statSales:"আজকের বিক্রি",statOrders:"আজকের অর্ডার",statLive:"চলমান অর্ডার",statTables:"চালু টেবিল",seeall:"সব দেখুন"},
 en:{cust:"Customer",own:"Owner",table:"Table",menu:"Menu",add:"Add",cart:"Cart",total:"Total",tk:"Tk",note:"Note (e.g. less spicy)",send:"Place order",empty:"Cart is empty",
 Received:"Order received",Preparing:"Cooking",Ready:"Food ready",Delivered:"Served",eta:"Estimated time",min:"min",cash:"Cash",card:"Card",
 payreq:"Payment request sent. Waiter is coming.",none:"No orders yet",paid:"Wants to pay",open:"Today",orders:"Orders",
 editmenu:"Edit menu",newitem:"Add new item",iname:"Item name",price:"Price",tables:"Tables & QR",qr:"QR",dl:"Download QR",addt:"Add new table",seats:"seats",
-closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open.",printall:"Print QR cards for all tables",prnt:"Print",shopname:"Restaurant name (printed on cards)",toomany:"You can order at most 8 different items at once. Remove some and try again.",stale:"The menu or prices changed. Refresh the page and order again.",soldout:"Sold out",avail:"Available",marksold:"Mark sold out",markavail:"Mark available",topsell:"Top selling",today2:"Today",alltime:"All time",pcs:"pcs",nosales:"No sales yet",daily:"Daily sales",thismonth:"This month",tapdetail:"Tap to see item breakdown",more:"Show older days",orderlist:"Orders of this day",delday:"Delete all of this day",delall:"Delete all history",confone:"Delete this order ({n} Tk)? This cannot be undone.",confday:"Delete {n} orders of this day? This cannot be undone.",confall:"Delete the history of all {n} orders? Active orders will be deleted too.",confall2:"Really sure? {n} orders will be deleted forever.",thisweek:"This week",tapbar:"Tap a day to see its details",morew:"Show older weeks",nosaleday:"No sales on this day"}};
+closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open.",printall:"Print QR cards for all tables",prnt:"Print",shopname:"Restaurant name (printed on cards)",toomany:"You can order at most 8 different items at once. Remove some and try again.",stale:"The menu or prices changed. Refresh the page and order again.",soldout:"Sold out",avail:"Available",marksold:"Mark sold out",markavail:"Mark available",topsell:"Top selling",today2:"Today",alltime:"All time",pcs:"pcs",nosales:"No sales yet",daily:"Daily sales",thismonth:"This month",tapdetail:"Tap to see item breakdown",more:"Show older days",orderlist:"Orders of this day",delday:"Delete all of this day",delall:"Delete all history",confone:"Delete this order ({n} Tk)? This cannot be undone.",confday:"Delete {n} orders of this day? This cannot be undone.",confall:"Delete the history of all {n} orders? Active orders will be deleted too.",confall2:"Really sure? {n} orders will be deleted forever.",thisweek:"This week",tapbar:"Tap a day to see its details",morew:"Show older weeks",nosaleday:"No sales on this day",tabHome:"Home",tabOrders:"Orders",tabHistory:"History",tabMenu:"Menu",subFood:"Food",subSettings:"Settings",statSales:"Sales today",statOrders:"Orders today",statLive:"Active orders",statTables:"Open tables",seeall:"See all"}};
 const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
@@ -129,20 +135,56 @@ function custView(){
 function loginView(){
   return `<div class="card"><b>${t("login")}</b><input id="le" type="email" placeholder="${t("email")}" style="margin:6px 0"><input id="lp" type="password" placeholder="${t("pw")}" style="margin-bottom:6px"><button class="p" id="login">${t("login")}</button>${loginErr?`<div class="err">${esc(loginErr)}</div>`:""}</div>`;
 }
+let ownTab="home",menuSub="food";
+function liveCard(o){
+  const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
+  return `<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · #${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
+    `<div>${o.items.map(i=>esc(i.n[lang])+" × "+i.q).join(", ")}</div><div class="mut">${total(o)} ${t("tk")}${o.note?" · 📝 "+esc(o.note):""}</div>`+
+    (o.payReq?`<div>💳 ${t("paid")}: <b>${esc(o.payReq)}</b></div>`:"")+
+    `<div class="row" style="margin-top:6px"><span>⏱️ <input type="number" min="1" max="90" value="${+o.eta||15}" data-eta="${esc(o.id)}" style="width:64px;display:inline"> ${t("min")}</span>`+
+    (nx?`<button class="p" data-next="${esc(o.id)}">${t(nx)} →</button>`:`<button class="p" data-close="${esc(o.id)}">${t("closeo")}</button>`)+`</div></div>`;
+}
+function navHtml(fresh){
+  const items=[["home","🏠",t("tabHome")],["orders","🧾",t("tabOrders")],["history","📅",t("tabHistory")],["menu","🍽️",t("tabMenu")]];
+  return `<nav class="nav">`+items.map(([k,ic,lb])=>`<button data-ot="${k}" class="${ownTab===k?"on":""}"><span style="font-size:20px;position:relative">${ic}${k==="orders"&&fresh?`<i class="dot">${fresh}</i>`:""}</span><span>${lb}</span></button>`).join("")+`</nav>`;
+}
+function menuTab(){
+  const chips=[["food","🍲",t("subFood")],["tables","🪑",t("tables")],["settings","⚙️",t("subSettings")]];
+  let h=`<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">`+chips.map(([k,ic,lb])=>`<button data-ms="${k}" class="${menuSub===k?"on":""}">${ic} ${lb}</button>`).join("")+`</div>`;
+  if(menuSub==="food")h+=menuEditor();
+  else if(menuSub==="tables")h+=tablesEditor();
+  else h+=`<h2>⚙️ ${t("subSettings")}</h2><div class="card"><div class="mut">📲 ntfy</div><div style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
+  return h;
+}
 function ownView(){
   if(!isOwner())return loginView();
   const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
   const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
-  let h=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`)+`<div class="card mut">📲 ntfy: ${NTFY_TOPIC}</div>`+`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
-  if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
-  live.forEach(o=>{const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
-    h+=`<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · #${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
-    `<div>${o.items.map(i=>esc(i.n[lang])+" × "+i.q).join(", ")}</div><div class="mut">${total(o)} ${t("tk")}${o.note?" · 📝 "+esc(o.note):""}</div>`+
-    (o.payReq?`<div>💳 ${t("paid")}: <b>${esc(o.payReq)}</b></div>`:"")+
-    `<div class="row" style="margin-top:6px"><span>⏱️ <input type="number" min="1" max="90" value="${+o.eta||15}" data-eta="${esc(o.id)}" style="width:64px;display:inline"> ${t("min")}</span>`+
-    (nx?`<button class="p" data-next="${esc(o.id)}">${t(nx)} →</button>`:`<button class="p" data-close="${esc(o.id)}">${t("closeo")}</button>`)+`</div></div>`});
-  return h+topSellingHtml()+dailyHtml()+tablesEditor()+menuEditor()+`<p><button id="logout">${t("logout")}</button></p>`;
+  const fresh=orders.filter(o=>o.status==="Received").length;
+  let h="";
+  if(ownTab==="home"){
+    h+=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`);
+    h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">`+
+      `<div class="stat"><span class="mut">${t("statSales")}</span><b>${today.reduce((n,o)=>n+total(o),0)} ${t("tk")}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statOrders")}</span><b>${today.length}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statLive")}</span><b>${live.length}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statTables")}</span><b>${TABLES.filter(x=>x.on).length}/${TABLES.length}</b></div></div>`;
+    h+=`<div class="row" style="margin:14px 0 8px"><b>🧾 ${t("statLive")}</b>${live.length?`<button data-ot="orders" style="padding:4px 10px;font-size:13px">${t("seeall")} →</button>`:""}</div>`;
+    if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
+    live.slice(0,3).forEach(o=>{h+=`<div class="card row"><span>${t("table")} ${esc(o.table)} · ${o.items.map(i=>esc(i.n[lang])+"×"+i.q).join(", ")}</span><span class="tag">${t(o.status)}</span></div>`});
+    h+=topSellingHtml();
+  }else if(ownTab==="orders"){
+    h+=`<h2>🧾 ${t("tabOrders")}</h2>`;
+    if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
+    live.forEach(o=>{h+=liveCard(o)});
+  }else if(ownTab==="history"){
+    h+=dailyHtml();
+  }else{
+    h+=menuTab();
+  }
+  return h+`<div style="height:84px"></div>`+navHtml(fresh);
 }
+
 function makeQR(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag(6,4).replace(/(<svg[^>]*>)/,'$1<rect width="100%" height="100%" fill="#fff"/>')}catch(e){return ""}}
 function tablesEditor(){
   let h=`<h2>${t("tables")}</h2>`;
@@ -318,6 +360,8 @@ document.addEventListener("click",e=>{
   else if(d.mtog){const m=MENU.find(x=>x.id===d.mtog);if(m)return saveItem({...m,a:m.a===false})}
   else if(d.mdel)return deleteDoc(doc(db,"menu",d.mdel)).catch(err);
   else if(d.range){topRange=d.range}
+  else if(d.ot){ownTab=d.ot;window.scrollTo(0,0)}
+  else if(d.ms){menuSub=d.ms}
   else if(d.day){openDay=openDay===d.day?"":d.day}
   else if(b.id==="moredays"){weeksShown+=4}
   else if(d.odel){const o=orders.find(x=>x.id===d.odel);if(o&&ask("confone",total(o)))delOrders([o]);return}
