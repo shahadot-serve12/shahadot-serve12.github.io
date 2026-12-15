@@ -34,6 +34,8 @@ import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,
 const firebaseConfig={apiKey:"AIzaSyD_7GYPfN4KG8NDuFNHEnYx99VArRrnPtY",authDomain:"smart-serve-7832e.firebaseapp.com",projectId:"smart-serve-7832e",storageBucket:"smart-serve-7832e.firebasestorage.app",messagingSenderId:"617919870755",appId:"1:617919870755:web:a3d68f69b9375117153e96"};
 // ===== ২. মালিকের ইমেইল (Firebase-এ যেই ইমেইলে মালিকের অ্যাকাউন্ট খুলবেন) =====
 const OWNER_EMAIL="mshahadut794@gmail.com";
+// ফোন লক থাকলেও নোটিফিকেশনের জন্য (ntfy অ্যাপে এই নামটাই সাবস্ক্রাইব করতে হবে)
+const NTFY_TOPIC="smartserve-a2d50b5479352d89";
 
 const T={
 bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল",menu:"মেনু",add:"যোগ",cart:"কার্ট",total:"মোট",tk:"টাকা",note:"নোট (যেমন: ঝাল কম)",send:"অর্ডার পাঠান",empty:"কার্ট খালি",
@@ -90,7 +92,7 @@ async function place(){
   const id="o"+Date.now()+Math.random().toString(36).slice(2,6);
   const o={id,uid:user.uid,table:myTable,items,note:($("#note")?.value||"").slice(0,120),status:"Received",eta:15,payReq:"",at:Date.now()};
   cart={};
-  try{await setDoc(doc(db,"orders",id),o)}catch(e){err(e)}
+  try{await setDoc(doc(db,"orders",id),o);notifyOwner(o)}catch(e){err(e)}
 }
 function custView(){
   const mine=orders.filter(o=>o.table===myTable&&o.status!=="Closed").sort((a,b)=>b.at-a.at);
@@ -117,7 +119,7 @@ function ownView(){
   if(!isOwner())return loginView();
   const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
   const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
-  let h=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`)+`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
+  let h=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`)+`<div class="card mut">📲 ntfy: ${NTFY_TOPIC}</div>`+`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
   if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
   live.forEach(o=>{const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
     h+=`<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · #${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
@@ -162,6 +164,14 @@ function dlQR(id){
   a.download="table-"+id.replace(/[^0-9]/g,"")+"-qr.svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.7))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+// ---------- ফোনে নোটিফিকেশন (ntfy) ----------
+function notifyOwner(o){
+  try{
+    fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({topic:NTFY_TOPIC,title:"🍽️ নতুন অর্ডার: টেবিল "+o.table,message:total(o)+" টাকা · "+o.items.reduce((n,i)=>n+i.q,0)+" আইটেম",priority:4,tags:["bell"]})}).catch(()=>{});
+  }catch(e){}
+}
 
 // ---------- নতুন অর্ডারের আওয়াজ ----------
 let audioCtx=null,soundOn=false,seen=null,wake=null;
