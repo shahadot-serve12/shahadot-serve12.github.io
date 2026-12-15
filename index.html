@@ -113,7 +113,7 @@ function custView(){
   const ids=TABLES.map(x=>x.id);if(!ids.includes(myTable))ids.push(myTable);
   let h=`<div class="card row"><b>${t("table")} ${esc(myTable)}</b><select id="tsel" style="width:auto">${ids.map(n=>`<option ${n===myTable?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`;
   if(isClosed())h+=`<div class="card">⛔ ${t("closed")}</div>`;
-  h+=`<h2>${t("menu")}</h2>`+MENU.map(m=>`<div class="card row"><div>${pic(m)} <b>${esc(m.n[lang])}</b><div class="mut">${m.p} ${t("tk")}</div></div>${m.a===false?`<span class="tag">❌ ${t("soldout")}</span>`:`<div class="qty"><button data-d="${esc(m.id)}:-1">−</button><b>${cart[m.id]||0}</b><button data-d="${esc(m.id)}:1">+</button></div>`}</div>`).join("");
+  h+=`<h2>${t("menu")}</h2>`+MENU.map(m=>`<div class="card row"><div>${pic(m)} <b>${esc(m.n[lang])}</b><div class="mut">${m.p} ${t("tk")} · ${m.a===false?"❌ "+t("soldout"):"✅ "+t("avail")}</div></div>${m.a===false?``:`<div class="qty"><button data-d="${esc(m.id)}:-1">−</button><b>${cart[m.id]||0}</b><button data-d="${esc(m.id)}:1">+</button></div>`}</div>`).join("");
   const items=cartItems(),sum=items.reduce((s,i)=>s+i.p*i.q,0);
   h+=`<div class="card"><b>${t("cart")}</b>`+(items.length?`<div class="mut">${items.map(i=>esc(i.n[lang])+" × "+i.q).join(", ")}</div><textarea id="note" rows="2" placeholder="${t("note")}"></textarea><div class="row" style="margin-top:8px"><b>${t("total")}: ${sum} ${t("tk")}</b><button class="p" id="send">${t("send")}</button></div>`:`<div class="mut">${t("empty")}</div>`)+`</div>`;
   mine.forEach(o=>{const k=FLOW.indexOf(o.status);
