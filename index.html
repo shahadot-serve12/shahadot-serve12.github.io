@@ -40,12 +40,12 @@ bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল
 Received:"অর্ডার পেয়েছি",Preparing:"রান্না হচ্ছে",Ready:"খাবার রেডি",Delivered:"পরিবেশন হয়েছে",eta:"আনুমানিক সময়",min:"মিনিট",cash:"ক্যাশ",card:"কার্ড",
 payreq:"পেমেন্টের অনুরোধ গেছে। ওয়েটার আসছে।",none:"এখনো কোনো অর্ডার নেই",paid:"পেমেন্ট চাইছে",open:"আজকের হিসাব",orders:"অর্ডার",
 editmenu:"মেনু বদলান",newitem:"নতুন খাবার যোগ করুন",iname:"খাবারের নাম",price:"দাম",tables:"টেবিল ও QR",qr:"QR",dl:"QR ডাউনলোড",addt:"নতুন টেবিল যোগ করুন",seats:"সিট",
-closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে..."},
+closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।"},
 en:{cust:"Customer",own:"Owner",table:"Table",menu:"Menu",add:"Add",cart:"Cart",total:"Total",tk:"Tk",note:"Note (e.g. less spicy)",send:"Place order",empty:"Cart is empty",
 Received:"Order received",Preparing:"Cooking",Ready:"Food ready",Delivered:"Served",eta:"Estimated time",min:"min",cash:"Cash",card:"Card",
 payreq:"Payment request sent. Waiter is coming.",none:"No orders yet",paid:"Wants to pay",open:"Today",orders:"Orders",
 editmenu:"Edit menu",newitem:"Add new item",iname:"Item name",price:"Price",tables:"Tables & QR",qr:"QR",dl:"Download QR",addt:"Add new table",seats:"seats",
-closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting..."}};
+closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open."}};
 const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
@@ -66,11 +66,20 @@ const tLink=id=>baseUrl+"#table"+id;
 // ---------- লগইন ও লাইভ ডেটা ----------
 onAuthStateChanged(auth,u=>{user=u;if(!u){signInAnonymously(auth).catch(err);return}resub();render()});
 function resub(){
-  unsubs.forEach(f=>f());unsubs=[];
+  unsubs.forEach(f=>f());unsubs=[];seen=null;
   unsubs.push(onSnapshot(collection(db,"menu"),s=>{MENU=s.docs.map(d=>d.data()).sort((a,b)=>(a.o||0)-(b.o||0));render()},err));
   unsubs.push(onSnapshot(collection(db,"tables"),s=>{TABLES=s.docs.map(d=>d.data()).sort((a,b)=>+a.id-+b.id);render()},err));
   const q=isOwner()?query(collection(db,"orders"),orderBy("at","desc")):query(collection(db,"orders"),where("uid","==",user.uid));
-  unsubs.push(onSnapshot(q,s=>{orders=s.docs.map(d=>d.data());render()},err));
+  unsubs.push(onSnapshot(q,s=>{
+    orders=s.docs.map(d=>d.data());
+    if(isOwner()){
+      if(seen&&soundOn&&orders.some(o=>!seen.has(o.id)&&o.status==="Received"))beep();
+      seen=new Set(orders.map(o=>o.id));
+      const n=orders.filter(o=>o.status==="Received").length;
+      document.title=(n?"("+n+") ":"")+"Smart Serve";
+    }
+    render();
+  },err));
 }
 const setO=(o,patch)=>updateDoc(doc(db,"orders",o.id),patch).catch(err);
 
@@ -108,7 +117,7 @@ function ownView(){
   if(!isOwner())return loginView();
   const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
   const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
-  let h=`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
+  let h=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`)+`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
   if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
   live.forEach(o=>{const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
     h+=`<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · #${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
@@ -154,6 +163,27 @@ function dlQR(id){
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.7))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
+// ---------- নতুন অর্ডারের আওয়াজ ----------
+let audioCtx=null,soundOn=false,seen=null,wake=null;
+async function lockScreen(){if(navigator.wakeLock){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}}
+async function enableSound(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();soundOn=true;beep();await lockScreen();
+  }catch(e){console.error(e)}
+  render();
+}
+function beep(){
+  if(audioCtx){[0,0.3,0.6].forEach(d=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t0=audioCtx.currentTime+d;
+    o.type="sine";o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.6,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
+    o.start(t0);o.stop(t0+0.25);
+  })}
+  try{navigator.vibrate&&navigator.vibrate([250,120,250,120,250])}catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(soundOn&&document.visibilityState==="visible")lockScreen()});
+
 // ---------- স্ক্রিন আঁকা ----------
 const FIELDS=["note","nn","ne","np","ts","tl","le","lp"];
 function render(){
@@ -171,6 +201,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="tc")mode="cust";else if(b.id==="to")mode="own";
   else if(b.id==="send")return place();
   else if(b.id==="login"){loginErr="";signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value).catch(x=>{loginErr=x.code||"error";render()});return}
+  else if(b.id==="sound")return enableSound();
   else if(b.id==="logout"){signOut(auth);mode="cust";return}
   else if(b.id==="sample")return seed();
   else if(b.id==="madd")return addItem();
