@@ -39,7 +39,7 @@ input,select,textarea{font:inherit;width:100%;padding:8px;border-radius:8px;bord
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,orderBy,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ===== ১. এখানে Firebase থেকে পাওয়া কনফিগ বসান (README দেখুন) =====
 const firebaseConfig={apiKey:"AIzaSyD_7GYPfN4KG8NDuFNHEnYx99VArRrnPtY",authDomain:"smart-serve-7832e.firebaseapp.com",projectId:"smart-serve-7832e",storageBucket:"smart-serve-7832e.firebasestorage.app",messagingSenderId:"617919870755",appId:"1:617919870755:web:a3d68f69b9375117153e96"};
@@ -53,12 +53,12 @@ bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল
 Received:"অর্ডার পেয়েছি",Preparing:"রান্না হচ্ছে",Ready:"খাবার রেডি",Delivered:"পরিবেশন হয়েছে",eta:"আনুমানিক সময়",min:"মিনিট",cash:"ক্যাশ",card:"কার্ড",
 payreq:"পেমেন্টের অনুরোধ গেছে। ওয়েটার আসছে।",none:"এখনো কোনো অর্ডার নেই",paid:"পেমেন্ট চাইছে",open:"আজকের হিসাব",orders:"অর্ডার",
 editmenu:"মেনু বদলান",newitem:"নতুন খাবার যোগ করুন",iname:"খাবারের নাম",price:"দাম",tables:"টেবিল ও QR",qr:"QR",dl:"QR ডাউনলোড",addt:"নতুন টেবিল যোগ করুন",seats:"সিট",
-closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।",printall:"সব টেবিলের QR কার্ড প্রিন্ট করুন",prnt:"প্রিন্ট",shopname:"রেস্টুরেন্টের নাম (কার্ডে ছাপা হবে)",toomany:"একবারে সর্বোচ্চ ৮ রকম খাবার অর্ডার করা যায়। কিছু কমিয়ে আবার চেষ্টা করুন।",stale:"মেনু বা দাম বদলেছে। পেজ রিফ্রেশ করে আবার অর্ডার দিন।",soldout:"শেষ",avail:"আছে",marksold:"শেষ করুন",markavail:"আবার চালু করুন",topsell:"সবচেয়ে বেশি বিক্রি",today2:"আজ",alltime:"সব সময়",pcs:"টা",nosales:"এখনো কোনো বিক্রি নেই"},
+closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।",printall:"সব টেবিলের QR কার্ড প্রিন্ট করুন",prnt:"প্রিন্ট",shopname:"রেস্টুরেন্টের নাম (কার্ডে ছাপা হবে)",toomany:"একবারে সর্বোচ্চ ৮ রকম খাবার অর্ডার করা যায়। কিছু কমিয়ে আবার চেষ্টা করুন।",stale:"মেনু বা দাম বদলেছে। পেজ রিফ্রেশ করে আবার অর্ডার দিন।",soldout:"শেষ",avail:"আছে",marksold:"শেষ করুন",markavail:"আবার চালু করুন",topsell:"সবচেয়ে বেশি বিক্রি",today2:"আজ",alltime:"সব সময়",pcs:"টা",nosales:"এখনো কোনো বিক্রি নেই",daily:"প্রতিদিনের হিসাব",thismonth:"এই মাসে মোট",tapdetail:"ট্যাপ করলে খাবারের হিসাব দেখুন",more:"আরও পুরোনো দিন দেখুন",orderlist:"এই দিনের অর্ডারগুলো",delday:"এই দিনের সব হিসাব মুছুন",delall:"সব হিসাব মুছুন",confone:"এই অর্ডারটা ({n} টাকা) মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confday:"এই দিনের {n}টা অর্ডার মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confall:"সব {n}টা অর্ডারের হিসাব মুছে ফেলবেন? চলমান অর্ডারও মুছে যাবে।",confall2:"সত্যিই নিশ্চিত? {n}টা অর্ডার চিরতরে মুছে যাবে, ফেরানো যাবে না।"},
 en:{cust:"Customer",own:"Owner",table:"Table",menu:"Menu",add:"Add",cart:"Cart",total:"Total",tk:"Tk",note:"Note (e.g. less spicy)",send:"Place order",empty:"Cart is empty",
 Received:"Order received",Preparing:"Cooking",Ready:"Food ready",Delivered:"Served",eta:"Estimated time",min:"min",cash:"Cash",card:"Card",
 payreq:"Payment request sent. Waiter is coming.",none:"No orders yet",paid:"Wants to pay",open:"Today",orders:"Orders",
 editmenu:"Edit menu",newitem:"Add new item",iname:"Item name",price:"Price",tables:"Tables & QR",qr:"QR",dl:"Download QR",addt:"Add new table",seats:"seats",
-closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open.",printall:"Print QR cards for all tables",prnt:"Print",shopname:"Restaurant name (printed on cards)",toomany:"You can order at most 8 different items at once. Remove some and try again.",stale:"The menu or prices changed. Refresh the page and order again.",soldout:"Sold out",avail:"Available",marksold:"Mark sold out",markavail:"Mark available",topsell:"Top selling",today2:"Today",alltime:"All time",pcs:"pcs",nosales:"No sales yet"}};
+closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open.",printall:"Print QR cards for all tables",prnt:"Print",shopname:"Restaurant name (printed on cards)",toomany:"You can order at most 8 different items at once. Remove some and try again.",stale:"The menu or prices changed. Refresh the page and order again.",soldout:"Sold out",avail:"Available",marksold:"Mark sold out",markavail:"Mark available",topsell:"Top selling",today2:"Today",alltime:"All time",pcs:"pcs",nosales:"No sales yet",daily:"Daily sales",thismonth:"This month",tapdetail:"Tap to see item breakdown",more:"Show older days",orderlist:"Orders of this day",delday:"Delete all of this day",delall:"Delete all history",confone:"Delete this order ({n} Tk)? This cannot be undone.",confday:"Delete {n} orders of this day? This cannot be undone.",confall:"Delete the history of all {n} orders? Active orders will be deleted too.",confall2:"Really sure? {n} orders will be deleted forever."}};
 const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
@@ -134,7 +134,6 @@ function ownView(){
   const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
   const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
   let h=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`)+`<div class="card mut">📲 ntfy: ${NTFY_TOPIC}</div>`+`<div class="card row"><span>${t("open")}</span><b>${today.length} ${t("orders")} · ${today.reduce((s,o)=>s+total(o),0)} ${t("tk")}</b></div>`;
-  h+=topSellingHtml();
   if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
   live.forEach(o=>{const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
     h+=`<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · #${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
@@ -142,7 +141,7 @@ function ownView(){
     (o.payReq?`<div>💳 ${t("paid")}: <b>${esc(o.payReq)}</b></div>`:"")+
     `<div class="row" style="margin-top:6px"><span>⏱️ <input type="number" min="1" max="90" value="${+o.eta||15}" data-eta="${esc(o.id)}" style="width:64px;display:inline"> ${t("min")}</span>`+
     (nx?`<button class="p" data-next="${esc(o.id)}">${t(nx)} →</button>`:`<button class="p" data-close="${esc(o.id)}">${t("closeo")}</button>`)+`</div></div>`});
-  return h+tablesEditor()+menuEditor()+`<p><button id="logout">${t("logout")}</button></p>`;
+  return h+topSellingHtml()+dailyHtml()+tablesEditor()+menuEditor()+`<p><button id="logout">${t("logout")}</button></p>`;
 }
 function makeQR(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag(6,4).replace(/(<svg[^>]*>)/,'$1<rect width="100%" height="100%" fill="#fff"/>')}catch(e){return ""}}
 function tablesEditor(){
@@ -190,6 +189,42 @@ function topSellingHtml(){
   const list=Object.values(m).sort((a,b)=>b.q-a.q).slice(0,5);
   return `<h2>🏆 ${t("topsell")}</h2><div class="card"><div style="margin-bottom:8px"><button class="${topRange==="day"?"on":""}" data-range="day">${t("today2")}</button> <button class="${topRange==="all"?"on":""}" data-range="all">${t("alltime")}</button></div>`+
   (list.length?list.map((e,j)=>`<div class="row" style="padding:4px 0"><span>${j+1}. ${esc(e.n[lang])}</span><b>${e.q} ${t("pcs")} · ${e.r} ${t("tk")}</b></div>`).join(""):`<div class="mut">${t("nosales")}</div>`)+`</div>`;
+}
+
+// ---------- প্রতিদিনের হিসাব ----------
+let openDay="",daysShown=14;
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dayLabel(k){const[y,m,d]=k.split("-").map(Number);try{return new Date(y,m-1,d).toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return k}}
+const hm=ts=>{try{return new Date(ts).toLocaleTimeString(lang==="bn"?"bn-BD":"en-GB",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const ask=(k,n)=>window.confirm(t(k).replace("{n}",n));
+async function delOrders(list){
+  try{for(let i=0;i<list.length;i+=400){const bt=writeBatch(db);list.slice(i,i+400).forEach(o=>bt.delete(doc(db,"orders",o.id)));await bt.commit()}}catch(e){err(e)}
+}
+function dailyHtml(){
+  const days={};
+  orders.forEach(o=>{
+    const k=dayKey(o.at),e=days[k]||(days[k]={n:0,r:0,items:{},list:[]});
+    e.n++;e.r+=total(o);e.list.push(o);
+    o.items.forEach(i=>{const x=e.items[i.id]||(e.items[i.id]={n:i.n,q:0,r:0});x.q+=i.q;x.r+=i.p*i.q});
+  });
+  const keys=Object.keys(days).sort().reverse();
+  let h=`<h2>📅 ${t("daily")}</h2>`;
+  if(!keys.length)return h+`<div class="card mut">${t("none")}</div>`;
+  const mk=dayKey(Date.now()).slice(0,7);let mn=0,mr=0;
+  keys.filter(k=>k.startsWith(mk)).forEach(k=>{mn+=days[k].n;mr+=days[k].r});
+  h+=`<div class="card row"><span>${t("thismonth")}</span><b>${mn} ${t("orders")} · ${mr} ${t("tk")}</b></div>`;
+  keys.slice(0,daysShown).forEach(k=>{
+    const e=days[k];let inner;
+    if(openDay===k){
+      inner=Object.values(e.items).sort((a,b)=>b.q-a.q).map(x=>`<div class="row mut" style="padding-top:4px"><span>${esc(x.n[lang])}</span><span>${x.q} ${t("pcs")} · ${x.r} ${t("tk")}</span></div>`).join("")+
+        `<div class="mut" style="margin-top:10px">${t("orderlist")}</div>`+
+        e.list.sort((a,b)=>a.at-b.at).map(o=>`<div class="row" style="padding:4px 0;gap:6px"><span class="mut" style="font-size:12px">${hm(o.at)} · ${t("table")} ${esc(o.table)} · ${o.items.map(i=>esc(i.n[lang])+"×"+i.q).join(", ")}</span><span style="white-space:nowrap"><b>${total(o)}</b> <button data-odel="${esc(o.id)}" style="padding:2px 8px">🗑️</button></span></div>`).join("")+
+        `<div style="margin-top:8px"><button data-ddel="${k}">🗑️ ${t("delday")}</button></div>`;
+    }else inner=`<div class="mut" style="font-size:12px;margin-top:2px">${t("tapdetail")}</div>`;
+    h+=`<div class="card"><button data-day="${k}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:none;background:none;padding:0;text-align:left"><b>${esc(dayLabel(k))}</b><span>${e.n} ${t("orders")} · <b>${e.r} ${t("tk")}</b></span></button>`+inner+`</div>`;
+  });
+  if(keys.length>daysShown)h+=`<button id="moredays">${t("more")}</button>`;
+  return h+`<p><button id="delall">🗑️ ${t("delall")}</button></p>`;
 }
 
 // ---------- QR কার্ড প্রিন্ট ----------
@@ -260,6 +295,11 @@ document.addEventListener("click",e=>{
   else if(d.mtog){const m=MENU.find(x=>x.id===d.mtog);if(m)return saveItem({...m,a:m.a===false})}
   else if(d.mdel)return deleteDoc(doc(db,"menu",d.mdel)).catch(err);
   else if(d.range){topRange=d.range}
+  else if(d.day){openDay=openDay===d.day?"":d.day}
+  else if(b.id==="moredays"){daysShown+=14}
+  else if(d.odel){const o=orders.find(x=>x.id===d.odel);if(o&&ask("confone",total(o)))delOrders([o]);return}
+  else if(d.ddel){const l=orders.filter(o=>dayKey(o.at)===d.ddel);if(l.length&&ask("confday",l.length))delOrders(l);return}
+  else if(b.id==="delall"){if(orders.length&&ask("confall",orders.length)&&ask("confall2",orders.length))delOrders(orders.slice());return}
   else if(d.qr)qrOpen=qrOpen===d.qr?"":d.qr;
   else if(d.ton){const x=TABLES.find(y=>y.id===d.ton);if(x)return updateDoc(doc(db,"tables",x.id),{on:!x.on}).catch(err)}
   else if(d.tdel)return deleteDoc(doc(db,"tables",d.tdel)).catch(err);
