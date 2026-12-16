@@ -118,7 +118,7 @@ const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"C
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(location.hash==="#owner"?"own":"cust"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
+let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(/^#table\d+$/.test(location.hash)?"cust":"own"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
 let myTable=(location.hash.match(/^#table(\d+)$/)||[])[1]||"1";
 let baseUrl=location.origin+location.pathname;
 const $=s=>document.querySelector(s),t=k=>(T[lang]&&T[lang][k]!==undefined?T[lang][k]:T.en[k]);
@@ -210,7 +210,6 @@ function menuTab(){
   if(menuSub==="food")h+=menuEditor();
   else if(menuSub==="tables")h+=tablesEditor();
   else h+=`<h2>${t("subSettings")}</h2><div class="card"><div class="mut">${t("shoplbl")}</div><input id="sn" maxlength="40" value="${esc(SHOP.name)}" placeholder="Smart Serve"><div class="mut" style="margin-top:10px">${t("biolbl")}</div><textarea id="sb" rows="4" maxlength="300">${esc(SHOP.bio)}</textarea><div style="margin-top:10px;display:flex;align-items:center;gap:10px"><button class="p" id="saveshop">${t("save")}</button>${shopSaved?`<span class="done">${t("saved")}</span>`:""}</div></div>`+
-    `<div class="card"><div class="mut">${t("ownlink")}</div><div class="raw" style="word-break:break-all;font-weight:600">${esc(baseUrl+"#owner")}</div><div class="mut" style="margin-top:4px">${t("ownlinknote")}</div></div>`+
     `<div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
   return h;
 }
@@ -414,7 +413,7 @@ function render(){
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.lang=lang;
   $("#shopname").textContent=SHOP.name||"Smart Serve";
   const bioEl=$("#bio");bioEl.textContent=SHOP.bio||"";bioEl.style.display=(mode==="cust"&&SHOP.bio)?"block":"none";
-  document.querySelector(".tabs").style.display=location.hash==="#owner"?"":"none";
+  document.querySelector(".tabs").style.display=isOwner()?"":"none";
   if(!isOwner())document.title=SHOP.name||"Smart Serve";
   $("#tc").textContent=t("cust");$("#to").textContent=t("own");
   $("#tc").className=mode==="cust"?"on":"";$("#to").className=mode==="own"?"on":"";
@@ -430,7 +429,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="login"){loginErr="";signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value).catch(x=>{loginErr=x.code||"error";render()});return}
   else if(b.id==="sound")return enableSound();
   else if(b.id==="saveshop")return saveShop();
-  else if(b.id==="logout"){signOut(auth);mode="cust";return}
+  else if(b.id==="logout"){signOut(auth);mode=/^#table\d+$/.test(location.hash)?"cust":"own";return}
   else if(b.id==="sample")return seed();
   else if(b.id==="madd")return addItem();
   else if(b.id==="tadd")return addTable();
@@ -469,7 +468,7 @@ document.addEventListener("change",e=>{
   if(d.eta){const v=Math.min(90,Math.max(1,Math.round(+el.value)||1));el.blur();setO({id:d.eta},{eta:v});return}
   if(d.mp){const m=MENU.find(x=>x.id===d.mp);if(m){el.blur();saveItem({...m,p:Math.min(100000,Math.max(1,Math.round(+el.value)||m.p))})}}
 });
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];mode="cust";render()}else if(location.hash==="#owner"){mode="own";render()}});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];mode="cust";render()}});
 render();
 </script>
 </body>
