@@ -12,9 +12,9 @@
 *{box-sizing:border-box}
 body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.65;max-width:560px;padding:18px 14px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{font-family:var(--fh);font-size:30px;font-weight:800;line-height:1.1;margin:0;color:var(--pri)}
+h1{overflow-wrap:anywhere;font-family:var(--fh);font-size:30px;font-weight:800;line-height:1.1;margin:0;color:var(--pri)}
 #lang{width:auto;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
-.sub{display:none}
+.bio{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;margin-bottom:16px;font-size:14px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
 h2{font-size:20px;font-weight:800;margin:24px 0 12px}
 .tabs{display:flex;gap:6px;background:#fff;padding:4px;border-radius:16px;border:2px solid var(--ink);margin-bottom:16px}
 .tabs button{flex:1;border:none;box-shadow:none;background:none;border-radius:11px;padding:8px;color:var(--mut)}
@@ -73,8 +73,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-<div class="top"><h1>Smart Serve</h1><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
-<div class="sub" id="sub"></div>
+<div class="top"><h1 id="shopname">Smart Serve</h1><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
+<div class="bio" id="bio"></div>
 <div class="tabs"><button id="tc"></button><button id="to"></button></div>
 <div id="app"></div>
 <div id="printarea"></div>
@@ -107,12 +107,18 @@ Object.assign(T.ar,{allcat:"الكل",catph:"التصنيف (مثل: بريان�
 Object.assign(T.zh,{allcat:"全部",catph:"分类（例如：印度香饭）"});
 Object.assign(T.hi,{allcat:"सभी",catph:"श्रेणी (जैसे: बिरयानी)"});
 Object.assign(T.ja,{allcat:"すべて",catph:"カテゴリ（例：ビリヤニ）"});
+Object.assign(T.bn,{save:"সেভ করুন",saved:"সেভ হয়েছে",shoplbl:"হোটেল / রেস্টুরেন্টের নাম",biolbl:"বায়ো (কাস্টমারদের জন্য ছোট পরিচিতি)",ownlink:"মালিকের পেজের গোপন লিংক",ownlinknote:"এই লিংকটা শুধু আপনার ফোনে বুকমার্ক করে রাখুন, কাস্টমারদের দেবেন না।"});
+Object.assign(T.en,{save:"Save",saved:"Saved",shoplbl:"Hotel / restaurant name",biolbl:"Bio (short intro shown to customers)",ownlink:"Secret owner page link",ownlinknote:"Bookmark this link on your phone only. Do not share it with customers."});
+Object.assign(T.ar,{save:"حفظ",saved:"تم الحفظ",shoplbl:"اسم الفندق / المطعم",biolbl:"نبذة (تعريف قصير يظهر للعملاء)",ownlink:"الرابط السري لصفحة المالك",ownlinknote:"احفظ هذا الرابط في هاتفك فقط ولا تشاركه مع العملاء."});
+Object.assign(T.zh,{save:"保存",saved:"已保存",shoplbl:"酒店 / 餐厅名称",biolbl:"简介（向顾客展示的简短介绍）",ownlink:"店主页面的私密链接",ownlinknote:"请只在您的手机上收藏此链接，不要分享给顾客。"});
+Object.assign(T.hi,{save:"सेव करें",saved:"सेव हो गया",shoplbl:"होटल / रेस्तरां का नाम",biolbl:"बायो (ग्राहकों को दिखने वाला छोटा परिचय)",ownlink:"मालिक पेज का गुप्त लिंक",ownlinknote:"इस लिंक को सिर्फ अपने फ़ोन में बुकमार्क करें, ग्राहकों को न दें।"});
+Object.assign(T.ja,{save:"保存",saved:"保存しました",shoplbl:"ホテル／レストラン名",biolbl:"自己紹介（お客様に表示される短い紹介文）",ownlink:"オーナーページの非公開リンク",ownlinknote:"このリンクはご自身のスマホにだけブックマークし、お客様には共有しないでください。"});
 const LOC={bn:"bn-BD",en:"en-GB",ar:"ar",zh:"zh-CN",hi:"hi-IN",ja:"ja-JP"};
 const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode="cust",cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
+let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(location.hash==="#owner"?"own":"cust"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
 let myTable=(location.hash.match(/^#table(\d+)$/)||[])[1]||"1";
 let baseUrl=location.origin+location.pathname;
 const $=s=>document.querySelector(s),t=k=>(T[lang]&&T[lang][k]!==undefined?T[lang][k]:T.en[k]);
@@ -132,6 +138,7 @@ function resub(){
   unsubs.forEach(f=>f());unsubs=[];seen=null;
   unsubs.push(onSnapshot(collection(db,"menu"),s=>{MENU=s.docs.map(d=>d.data()).sort((a,b)=>(a.o||0)-(b.o||0));render()},err));
   unsubs.push(onSnapshot(collection(db,"tables"),s=>{TABLES=s.docs.map(d=>d.data()).sort((a,b)=>+a.id-+b.id);render()},err));
+  unsubs.push(onSnapshot(doc(db,"shop","info"),s=>{SHOP=s.exists()?{name:"",bio:"",...s.data()}:{name:"",bio:""};render()},()=>{}));
   const q=isOwner()?query(collection(db,"orders"),orderBy("at","desc")):query(collection(db,"orders"),where("uid","==",user.uid));
   unsubs.push(onSnapshot(q,s=>{
     orders=s.docs.map(d=>d.data());
@@ -183,7 +190,7 @@ function custView(){
 function loginView(){
   return `<div class="card"><b>${t("login")}</b><input id="le" type="email" placeholder="${t("email")}" style="margin:6px 0"><input id="lp" type="password" placeholder="${t("pw")}" style="margin-bottom:6px"><button class="p" id="login">${t("login")}</button>${loginErr?`<div class="err">${esc(loginErr)}</div>`:""}</div>`;
 }
-let ownTab="home",menuSub="food",catFilter="all";
+let ownTab="home",menuSub="food",catFilter="all",SHOP={name:"",bio:""},shopSaved=false;
 function liveCard(o){
   const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
   return `<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · <span class="oid">#${esc(o.id.slice(-4))}</span></b><span class="tag">${t(o.status)}</span></div>`+
@@ -202,7 +209,9 @@ function menuTab(){
   let h=`<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">`+chips.map(([k,ic,lb])=>`<button data-ms="${k}" class="${menuSub===k?"on":""}">${lb}</button>`).join("")+`</div>`;
   if(menuSub==="food")h+=menuEditor();
   else if(menuSub==="tables")h+=tablesEditor();
-  else h+=`<h2>${t("subSettings")}</h2><div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
+  else h+=`<h2>${t("subSettings")}</h2><div class="card"><div class="mut">${t("shoplbl")}</div><input id="sn" maxlength="40" value="${esc(SHOP.name)}" placeholder="Smart Serve"><div class="mut" style="margin-top:10px">${t("biolbl")}</div><textarea id="sb" rows="4" maxlength="300">${esc(SHOP.bio)}</textarea><div style="margin-top:10px;display:flex;align-items:center;gap:10px"><button class="p" id="saveshop">${t("save")}</button>${shopSaved?`<span class="done">${t("saved")}</span>`:""}</div></div>`+
+    `<div class="card"><div class="mut">${t("ownlink")}</div><div class="raw" style="word-break:break-all;font-weight:600">${esc(baseUrl+"#owner")}</div><div class="mut" style="margin-top:4px">${t("ownlinknote")}</div></div>`+
+    `<div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
   return h;
 }
 function ownView(){
@@ -238,7 +247,7 @@ function makeQR(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.
 function tablesEditor(){
   let h=`<h2>${t("tables")}</h2>`;
   if(!MENU.length&&!TABLES.length)h+=`<div class="card"><button class="p" id="sample">${t("sample")}</button></div>`;
-  h+=`<div class="card"><div class="mut">${t("shopname")}</div><input id="rn" value="${esc(shopName)}" style="margin-bottom:8px"><div class="mut">${t("base")}</div><input id="tb" value="${esc(baseUrl)}"><div style="margin-top:8px"><button class="p" id="printall">🖨️ ${t("printall")}</button></div></div>`;
+  h+=`<div class="card"><div class="mut">${t("base")}</div><input id="tb" value="${esc(baseUrl)}"><div style="margin-top:8px"><button class="p" id="printall">🖨️ ${t("printall")}</button></div></div>`;
   h+=TABLES.map(x=>`<div class="card"><div class="row"><div><b>${t("table")} ${esc(x.id)}</b> <span class="mut">${esc(x.seats)} ${t("seats")}${x.loc?" · "+esc(x.loc):""}</span> <span class="tag">${x.on?"✅":"⛔"}</span></div><div class="qty"><button data-qr="${esc(x.id)}">${t("qr")}</button><button data-ton="${esc(x.id)}">⏯</button><button data-tdel="${esc(x.id)}">🗑️</button></div></div>`+
     (qrOpen===x.id?`<div style="text-align:center;margin-top:8px"><div class="qrbox" style="background:#fff;display:inline-block;padding:6px;border-radius:8px;width:200px;height:200px">${makeQR(tLink(x.id))}</div><div class="mut raw" style="word-break:break-all">${esc(tLink(x.id))}</div><button class="p" data-tdl="${esc(x.id)}">${t("dl")}</button> <button data-tprint="${esc(x.id)}">🖨️ ${t("prnt")}</button></div>`:"")+`</div>`).join("");
   return h+`<div class="card"><b>${t("addt")}</b><div class="row" style="margin-top:6px"><input id="ts" type="number" min="1" placeholder="${t("seats")}"><input id="tl" placeholder="Indoor / Patio"><button class="p" id="tadd">${t("add")}</button></div></div>`;
@@ -350,7 +359,7 @@ try{shopName=localStorage.getItem("shopName")||"Smart Serve"}catch(e){}
 function printCards(ids){
   const list=TABLES.filter(x=>x.on&&(!ids||ids.includes(x.id)));
   if(!list.length)return;
-  $("#printarea").innerHTML=list.map(x=>`<div class="pcard"><div class="pname">${esc(shopName)}</div><div class="pqr">${makeQR(tLink(x.id))}</div><div class="ptable">টেবিল ${esc(x.id)} · Table ${esc(x.id)}</div><div class="pnote">স্ক্যান করে মেনু দেখুন ও অর্ডার করুন<br>Scan to view the menu &amp; order</div></div>`).join("");
+  $("#printarea").innerHTML=list.map(x=>`<div class="pcard"><div class="pname">${esc(SHOP.name||"Smart Serve")}</div><div class="pqr">${makeQR(tLink(x.id))}</div><div class="ptable">টেবিল ${esc(x.id)} · Table ${esc(x.id)}</div><div class="pnote">স্ক্যান করে মেনু দেখুন ও অর্ডার করুন<br>Scan to view the menu &amp; order</div></div>`).join("");
   window.print();
 }
 
@@ -383,6 +392,12 @@ function beep(){
 }
 document.addEventListener("visibilitychange",()=>{if(soundOn&&document.visibilityState==="visible")lockScreen()});
 
+// ---------- হোটেলের নাম ও বায়ো সেভ ----------
+async function saveShop(){
+  const name=($("#sn").value||"").trim().slice(0,40),bio=($("#sb").value||"").trim().slice(0,300);
+  try{await setDoc(doc(db,"shop","info"),{name,bio});shopSaved=true;render();setTimeout(()=>{shopSaved=false;render()},2500)}catch(e){err(e)}
+}
+
 // ---------- বাংলা অঙ্ক ----------
 const BN_DIG="০১২৩৪৫৬৭৮৯";
 function bnDigits(root){
@@ -392,18 +407,21 @@ function bnDigits(root){
 }
 
 // ---------- স্ক্রিন আঁকা ----------
-const FIELDS=["note","nn","nc","ne","np","ts","tl","le","lp"];
+const FIELDS=["note","nn","nc","ne","np","ts","tl","le","lp","sn","sb"];
 function render(){
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea"))return;
   $("#lang").value=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.lang=lang;
-  $("#sub").textContent=mode==="cust"?t("menu"):t("own");
+  $("#shopname").textContent=SHOP.name||"Smart Serve";
+  const bioEl=$("#bio");bioEl.textContent=SHOP.bio||"";bioEl.style.display=(mode==="cust"&&SHOP.bio)?"block":"none";
+  document.querySelector(".tabs").style.display=location.hash==="#owner"?"":"none";
+  if(!isOwner())document.title=SHOP.name||"Smart Serve";
   $("#tc").textContent=t("cust");$("#to").textContent=t("own");
   $("#tc").className=mode==="cust"?"on":"";$("#to").className=mode==="own"?"on":"";
-  const keep=FIELDS.map(i=>$("#"+i)?.value||"");
+  const keep=FIELDS.map(i=>{const el=$("#"+i);return el?el.value:null});
   $("#app").innerHTML=(user?(mode==="cust"?custView():ownView()):`<div class="mut">${t("wait")}</div>`)+(lastErr?`<p class="err">${esc(lastErr)}</p>`:"");
   if(lang==="bn")bnDigits($("#app"));
-  FIELDS.forEach((i,j)=>{if($("#"+i))$("#"+i).value=keep[j]});
+  FIELDS.forEach((i,j)=>{if(keep[j]!==null&&$("#"+i))$("#"+i).value=keep[j]});
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -411,6 +429,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="send")return place();
   else if(b.id==="login"){loginErr="";signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value).catch(x=>{loginErr=x.code||"error";render()});return}
   else if(b.id==="sound")return enableSound();
+  else if(b.id==="saveshop")return saveShop();
   else if(b.id==="logout"){signOut(auth);mode="cust";return}
   else if(b.id==="sample")return seed();
   else if(b.id==="madd")return addItem();
@@ -450,7 +469,7 @@ document.addEventListener("change",e=>{
   if(d.eta){const v=Math.min(90,Math.max(1,Math.round(+el.value)||1));el.blur();setO({id:d.eta},{eta:v});return}
   if(d.mp){const m=MENU.find(x=>x.id===d.mp);if(m){el.blur();saveItem({...m,p:Math.min(100000,Math.max(1,Math.round(+el.value)||m.p))})}}
 });
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];mode="cust";render()}});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];mode="cust";render()}else if(location.hash==="#owner"){mode="own";render()}});
 render();
 </script>
 </body>
