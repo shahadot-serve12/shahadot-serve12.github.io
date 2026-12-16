@@ -4,26 +4,41 @@
 <meta charset="utf-8">
 <title>Smart Serve</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#EEF1EA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1512" media="(prefers-color-scheme: dark)">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--tx:#222;--mut:#777;--pri:#d9480f;--ok:#2b8a3e;--bd:#e6e0d6}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1917;--card:#292522;--tx:#f1ece6;--mut:#a39b92;--bd:#3d3733;--pri:#ff8c5a;--ok:#69db7c}}
-*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:560px;padding:12px}
-h1{font-size:20px;margin:0}h2{font-size:16px;margin:14px 0 8px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tabs{display:flex;gap:6px;margin-bottom:10px}
-button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;cursor:pointer}
-button.p{background:var(--pri);color:#fff;border-color:var(--pri)}button.on{border-color:var(--pri);color:var(--pri);font-weight:600}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mut{color:var(--mut);font-size:13px}
+:root{--serif:"Fraunces","Noto Serif Bengali",Georgia,serif;--bg:#EEF1EA;--card:#FBFCF9;--tint:#E3E9DE;--tx:#16211B;--mut:#5F6D64;--bd:#D5DDCF;--pri:#1D4A38;--onpri:#F5F2E6;--brass:#C79A3B;--ok:#2B7A4F;--danger:#B3402F}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1512;--card:#16201B;--tint:#1C2922;--tx:#EDF0E8;--mut:#94A399;--bd:#26362D;--pri:#E2B45A;--onpri:#1A1407;--brass:#E2B45A;--ok:#6CCB92;--danger:#F28B7A}}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.6;max-width:560px;padding:16px 14px}
+h1{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.2px;margin:0}
+h1::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brass);margin-inline-start:6px}
+h2{font-family:var(--serif);font-size:19px;font-weight:600;margin:24px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:4px;background:var(--tint);padding:4px;border-radius:14px;margin-bottom:16px}
+.tabs button{flex:1;border:none;background:none;border-radius:10px;padding:9px;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--tx);font-weight:600;border:1px solid var(--bd)}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 14px;cursor:pointer;transition:background .15s,transform .1s}
+button:active,.btn:active{transform:scale(.97)}
+button.p{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:500}
+button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:500}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mut{color:var(--mut);font-size:13px}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
-.nav button{flex:1;border:none;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 4px;color:var(--mut)}
-.nav button.on{color:var(--pri);font-weight:600;border:none}
-.dot{position:absolute;top:-6px;right:-12px;background:#e03131;color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:22px;margin-top:2px}
-.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--bd);font-size:12px}
-.qty{display:flex;align-items:center;gap:6px}.qty button{padding:4px 10px}
-input,select,textarea{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
-.done{color:var(--ok)}.err{color:#e03131;font-size:13px}.qrbox svg{width:100%;height:100%;display:block}
+.nav button{position:relative;flex:1;border:none;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:10px 4px 8px;color:var(--mut)}
+.nav button.on{background:none;color:var(--pri);font-weight:600;border:none}
+.nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--brass)}
+.dot{position:absolute;top:-6px;right:-12px;background:#D64545;color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
+.stat{background:var(--tint);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;margin-top:2px;color:var(--pri)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--tint);border:1px solid var(--bd);font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 11px;border-radius:99px;min-width:34px}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
+#lang{width:auto;padding:6px 12px;border-radius:99px;font-size:13px}
+.done{color:var(--ok)}.err{color:var(--danger);font-size:13px}.qrbox svg{width:100%;height:100%;display:block}
 #printarea{display:none}
 @media print{
   body>*:not(#printarea){display:none!important}
@@ -38,7 +53,7 @@ input,select,textarea{font:inherit;width:100%;padding:8px;border-radius:8px;bord
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-<div class="top"><h1>🍽️ Smart Serve</h1><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
+<div class="top"><h1>Smart Serve</h1><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
 <div class="tabs"><button id="tc"></button><button id="to"></button></div>
 <div id="app"></div>
 <div id="printarea"></div>
@@ -146,16 +161,17 @@ function liveCard(o){
     `<div class="row" style="margin-top:6px"><span>⏱️ <input type="number" min="1" max="90" value="${+o.eta||15}" data-eta="${esc(o.id)}" style="width:64px;display:inline"> ${t("min")}</span>`+
     (nx?`<button class="p" data-next="${esc(o.id)}">${t(nx)} →</button>`:`<button class="p" data-close="${esc(o.id)}">${t("closeo")}</button>`)+`</div></div>`;
 }
+const ICON=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 function navHtml(fresh){
-  const items=[["home","🏠",t("tabHome")],["orders","🧾",t("tabOrders")],["history","📅",t("tabHistory")],["menu","🍽️",t("tabMenu")]];
+  const items=[["home",ICON('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),t("tabHome")],["orders",ICON('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),t("tabOrders")],["history",ICON('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),t("tabHistory")],["menu",ICON('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/>'),t("tabMenu")]];
   return `<nav class="nav">`+items.map(([k,ic,lb])=>`<button data-ot="${k}" class="${ownTab===k?"on":""}"><span style="font-size:20px;position:relative">${ic}${k==="orders"&&fresh?`<i class="dot">${fresh}</i>`:""}</span><span>${lb}</span></button>`).join("")+`</nav>`;
 }
 function menuTab(){
   const chips=[["food","🍲",t("subFood")],["tables","🪑",t("tables")],["settings","⚙️",t("subSettings")]];
-  let h=`<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">`+chips.map(([k,ic,lb])=>`<button data-ms="${k}" class="${menuSub===k?"on":""}">${ic} ${lb}</button>`).join("")+`</div>`;
+  let h=`<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">`+chips.map(([k,ic,lb])=>`<button data-ms="${k}" class="${menuSub===k?"on":""}">${lb}</button>`).join("")+`</div>`;
   if(menuSub==="food")h+=menuEditor();
   else if(menuSub==="tables")h+=tablesEditor();
-  else h+=`<h2>⚙️ ${t("subSettings")}</h2><div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
+  else h+=`<h2>${t("subSettings")}</h2><div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
   return h;
 }
 function ownView(){
@@ -171,12 +187,12 @@ function ownView(){
       `<div class="stat"><span class="mut">${t("statOrders")}</span><b>${today.length}</b></div>`+
       `<div class="stat"><span class="mut">${t("statLive")}</span><b>${live.length}</b></div>`+
       `<div class="stat"><span class="mut">${t("statTables")}</span><b>${TABLES.filter(x=>x.on).length}/${TABLES.length}</b></div></div>`;
-    h+=`<div class="row" style="margin:14px 0 8px"><b>🧾 ${t("statLive")}</b>${live.length?`<button data-ot="orders" style="padding:4px 10px;font-size:13px">${t("seeall")} →</button>`:""}</div>`;
+    h+=`<div class="row" style="margin:14px 0 8px"><b>${t("statLive")}</b>${live.length?`<button data-ot="orders" style="padding:4px 10px;font-size:13px">${t("seeall")} →</button>`:""}</div>`;
     if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
     live.slice(0,3).forEach(o=>{h+=`<div class="card row"><span>${t("table")} ${esc(o.table)} · ${o.items.map(i=>esc(nm(i.n))+"×"+i.q).join(", ")}</span><span class="tag">${t(o.status)}</span></div>`});
     h+=topSellingHtml();
   }else if(ownTab==="orders"){
-    h+=`<h2>🧾 ${t("tabOrders")}</h2>`;
+    h+=`<h2>${t("tabOrders")}</h2>`;
     if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
     live.forEach(o=>{h+=liveCard(o)});
   }else if(ownTab==="history"){
@@ -231,7 +247,7 @@ function topSellingHtml(){
   const m={};
   src.forEach(o=>o.items.forEach(i=>{const e=m[i.id]||(m[i.id]={n:i.n,q:0,r:0});e.q+=i.q;e.r+=i.p*i.q}));
   const list=Object.values(m).sort((a,b)=>b.q-a.q).slice(0,5);
-  return `<h2>🏆 ${t("topsell")}</h2><div class="card"><div style="margin-bottom:8px"><button class="${topRange==="day"?"on":""}" data-range="day">${t("today2")}</button> <button class="${topRange==="all"?"on":""}" data-range="all">${t("alltime")}</button></div>`+
+  return `<h2>${t("topsell")}</h2><div class="card"><div style="margin-bottom:8px"><button class="${topRange==="day"?"on":""}" data-range="day">${t("today2")}</button> <button class="${topRange==="all"?"on":""}" data-range="all">${t("alltime")}</button></div>`+
   (list.length?list.map((e,j)=>`<div class="row" style="padding:4px 0"><span>${j+1}. ${esc(nm(e.n))}</span><b>${e.q} ${t("pcs")} · ${e.r} ${t("tk")}</b></div>`).join(""):`<div class="mut">${t("nosales")}</div>`)+`</div>`;
 }
 
@@ -257,7 +273,7 @@ function dailyHtml(){
     o.items.forEach(i=>{const x=e.items[i.id]||(e.items[i.id]={n:i.n,q:0,r:0});x.q+=i.q;x.r+=i.p*i.q});
   });
   const keys=Object.keys(days).sort();
-  let h=`<h2>📅 ${t("daily")}</h2>`;
+  let h=`<h2>${t("daily")}</h2>`;
   if(!keys.length)return h+`<div class="card mut">${t("none")}</div>`;
   const mk=dayKey(Date.now()).slice(0,7);let mn=0,mr=0;
   keys.filter(k=>k.startsWith(mk)).forEach(k=>{mn+=days[k].n;mr+=days[k].r});
