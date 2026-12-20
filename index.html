@@ -5,60 +5,66 @@
 <title>Smart Serve</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#FFF1D6">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Serif+Bengali:wght@700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F4EFFB">
 <style>
-:root{color-scheme:light;--ink:#2B1B12;--bg:#FFF1D6;--tint:#FFE0A3;--tx:#2B1B12;--mut:#7A5E4B;--bd:rgba(43,27,18,.22);--pri:#D62828;--onpri:#fff;--brass:#FFB703;--ok:#1F7A45;--danger:#B3261E;--fh:"Baloo Da 2","Noto Sans Bengali","Hind Siliguri",sans-serif}
+:root{color-scheme:light;--ink:#170B2E;--bg:#F4EFFB;--tint:#FBE9A8;--tx:#120826;--mut:#54456F;--bd:rgba(23,11,46,.22);--pri:#4A1FA8;--onpri:#fff;--brass:#F5C542;--ok:#1F7A45;--danger:#B3261E;--fh:"Cinzel Decorative","Noto Serif Bengali","Tiro Bangla",serif;--shine:linear-gradient(180deg,#6B3DE0 0%,#4A1FA8 55%,#33127F 100%);--gold:linear-gradient(180deg,#FFF3C4,#F7D774 60%,#E9B93C)}
 *{box-sizing:border-box}
-body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.65;max-width:560px;padding:18px 14px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{overflow-wrap:anywhere;font-family:var(--fh);font-size:30px;font-weight:800;line-height:1.1;margin:0;color:var(--pri)}
-#lang{width:auto;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
-.bio{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;margin-bottom:16px;font-size:14px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+body{margin:0 auto;background:linear-gradient(180deg,#F9F6FF,#EFE7FA);background-attachment:fixed;color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.65;max-width:560px;padding:18px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{flex:none;filter:drop-shadow(0 2px 0 rgba(23,11,46,.35))}
+h1{font-family:var(--fh);font-size:23px;font-weight:900;line-height:1.25;margin:0;overflow-wrap:anywhere;letter-spacing:.4px;background:linear-gradient(180deg,#7B49EA,#2A0F66);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,214,102,.95))}
+#lang{width:auto;flex:none;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.orn{position:relative;height:18px;margin:0 0 14px}
+.orn::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#A77B14 14%,#FFE27A 50%,#A77B14 86%,transparent)}
+.orn::after{content:"";position:absolute;left:14%;right:14%;top:13px;height:1px;background:linear-gradient(90deg,transparent,#C9921A,transparent)}
+.orn i{position:absolute;left:50%;top:2px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#FFF0A8,#C9921A);border:2px solid var(--ink);z-index:1}
+.bio{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;margin-bottom:16px;font-size:14px;color:var(--mut);font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
 h2{font-size:20px;font-weight:800;margin:24px 0 12px}
-.tabs{display:flex;gap:6px;background:#fff;padding:4px;border-radius:16px;border:2px solid var(--ink);margin-bottom:16px}
-.tabs button{flex:1;border:none;box-shadow:none;background:none;border-radius:11px;padding:8px;color:var(--mut)}
-.tabs button:active{transform:none}
-.tabs button.on{background:var(--pri);color:#fff;font-weight:700}
-button,.btn{font:inherit;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--tx);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.tabs,.seg{display:flex;gap:6px;background:#fff;padding:4px;border-radius:16px;border:2px solid var(--ink);margin-bottom:16px}
+.tabs button,.seg button{flex:1;border:none;box-shadow:none;background:none;border-radius:11px;padding:8px;color:var(--mut)}
+.tabs button:active,.seg button:active{transform:none}
+.tabs button.on,.seg button.on{background:var(--shine);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--tx);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 button:active,.btn:active{transform:translate(2px,2px);box-shadow:none}
-button.p{background:var(--pri);color:#fff}
-button.on{background:var(--pri);color:#fff}
+button.p,button.on{background:var(--shine);color:#fff;box-shadow:2px 2px 0 var(--ink),inset 0 1px 0 rgba(255,255,255,.4)}
+button.p:active,button.on:active{box-shadow:none}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .card,.item,.stat{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:3px 3px 0 var(--ink)}
-.stat{background:var(--tint)}
+.stat{background:var(--gold)}
 .card{padding:14px 16px;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mut{color:var(--mut);font-size:13px;font-weight:500}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 4px 14px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border-radius:14px;padding:7px 18px}
 .item{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:14px}
 .item.sold{opacity:.6}
-.pic{width:84px;height:84px;border-radius:16px;border:2px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#FFB703,#E85D04);flex:none}
+.pic{width:84px;height:84px;border-radius:16px;border:2px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--gold);flex:none}
 .pic img{width:100%;height:100%;border-radius:0!important}
 .info{flex:1;min-width:0}
-.nm{font-size:17px;font-weight:700;line-height:1.35}
-.ctag{display:inline-block;margin:3px 0;padding:0 10px;border-radius:8px;border:1.5px solid var(--ink);background:var(--tint);font-size:12px;font-weight:600}
+.nm{font-size:17px;font-weight:800;line-height:1.35}
+.ctag{display:inline-block;margin:3px 0;padding:0 10px;border-radius:8px;border:1.5px solid var(--ink);background:var(--gold);font-size:12px;font-weight:700}
 .price{font-size:20px;font-weight:800;color:var(--pri);line-height:1.4}
 .side{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
-.qty{display:flex;align-items:center;gap:8px}.qty b{min-width:20px;text-align:center;font-size:17px;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}.qty b{min-width:20px;text-align:center;font-size:17px;font-weight:800}
 .qty .rnd{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;font-size:19px;line-height:1;box-shadow:none}
-.qty .rnd.pl{background:var(--pri);color:#fff}
-.av{font-size:12px;color:var(--mut);font-weight:500}
+.qty .rnd.pl{background:var(--shine);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.av{font-size:12px;color:var(--mut);font-weight:600}
 .soldtag{padding:3px 12px;border-radius:99px;border:2px solid var(--danger);color:var(--danger);font-size:13px;font-weight:700}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
 .nav button{position:relative;flex:1;border:none;box-shadow:none;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:10px 4px 8px;color:var(--mut)}
 .nav button:active{transform:none}
-.nav button.on{background:none;color:var(--pri);font-weight:700}
-.nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:0 0 4px 4px;background:var(--brass)}
-.dot{position:absolute;top:-6px;right:-12px;background:var(--pri);color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
+.nav button.on{background:none;box-shadow:none;color:var(--pri);font-weight:800}
+.nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:0 0 4px 4px;background:var(--gold);border:1px solid var(--ink);border-top:none}
+.dot{position:absolute;top:-6px;right:-12px;background:#D64545;color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
 .stat{padding:14px 16px}
 .stat b{display:block;font-size:28px;font-weight:800;line-height:1.3;color:var(--pri)}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--tint);border:1.5px solid var(--ink);font-size:12px;font-weight:600}
-input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--tx)}
-input::placeholder,textarea::placeholder{color:#A8917C}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--gold);border:1.5px solid var(--ink);font-size:12px;font-weight:700}
+input,select,textarea{font:inherit;font-weight:500;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--tx)}
+input::placeholder,textarea::placeholder{color:#8D7FA8}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
-.done{color:var(--ok);font-weight:600}.err{color:var(--danger);font-size:13px}.qrbox svg{width:100%;height:100%;display:block}
+.done{color:var(--ok);font-weight:700}.err{color:var(--danger);font-size:13px;font-weight:600}.qrbox svg{width:100%;height:100%;display:block}
 #printarea{display:none}
 @media print{
   body>*:not(#printarea){display:none!important}
@@ -73,22 +79,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-<div class="top"><h1 id="shopname">Smart Serve</h1><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
+<div class="top"><div class="brand"><svg class="logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A47E6"/><stop offset="1" stop-color="#2D1068"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#D9A01E"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg1)" stroke="url(#lg2)" stroke-width="3"/><path d="M16 27L21 15L27 23L32 12L37 23L43 15L48 27Z" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5" stroke-linejoin="round"/><rect x="16" y="28" width="32" height="5" rx="1.5" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5"/><path d="M18 50A14 12 0 0 1 46 50Z" fill="#FFF7D6" stroke="#170B2E" stroke-width="1.5"/><rect x="15" y="50" width="34" height="3.5" rx="1.75" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5"/><circle cx="32" cy="36.5" r="2.2" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.2"/></svg><h1 id="shopname">Smart Serve</h1></div><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
+<div class="orn"><i></i></div>
 <div class="bio" id="bio"></div>
 <div class="tabs"><button id="tc"></button><button id="to"></button></div>
 <div id="app"></div>
 <div id="printarea"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,orderBy,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,orderBy,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ===== ১. এখানে Firebase থেকে পাওয়া কনফিগ বসান (README দেখুন) =====
 const firebaseConfig={apiKey:"AIzaSyD_7GYPfN4KG8NDuFNHEnYx99VArRrnPtY",authDomain:"smart-serve-7832e.firebaseapp.com",projectId:"smart-serve-7832e",storageBucket:"smart-serve-7832e.firebasestorage.app",messagingSenderId:"617919870755",appId:"1:617919870755:web:a3d68f69b9375117153e96"};
 // ===== ২. মালিকের ইমেইল (Firebase-এ যেই ইমেইলে মালিকের অ্যাকাউন্ট খুলবেন) =====
-const OWNER_EMAIL="mshahadut794@gmail.com";
+const LEGACY_EMAIL="mshahadut794@gmail.com"; // আগের একক মালিকের ইমেইল (শুধু পুরোনো ডেটা কপির জন্য)
 // ফোন লক থাকলেও নোটিফিকেশনের জন্য (ntfy অ্যাপে এই নামটাই সাবস্ক্রাইব করতে হবে)
-const NTFY_TOPIC="smartserve-a2d50b5479352d89";
+const LEGACY_NTFY="smartserve-a2d50b5479352d89";
 
 const T={
 bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল",menu:"মেনু",add:"যোগ",cart:"কার্ট",total:"মোট",tk:"টাকা",note:"নোট (যেমন: ঝাল কম)",send:"অর্ডার পাঠান",empty:"কার্ট খালি",
@@ -113,36 +120,60 @@ Object.assign(T.ar,{save:"حفظ",saved:"تم الحفظ",shoplbl:"اسم الف
 Object.assign(T.zh,{save:"保存",saved:"已保存",shoplbl:"酒店 / 餐厅名称",biolbl:"简介（向顾客展示的简短介绍）",ownlink:"店主页面的私密链接",ownlinknote:"请只在您的手机上收藏此链接，不要分享给顾客。"});
 Object.assign(T.hi,{save:"सेव करें",saved:"सेव हो गया",shoplbl:"होटल / रेस्तरां का नाम",biolbl:"बायो (ग्राहकों को दिखने वाला छोटा परिचय)",ownlink:"मालिक पेज का गुप्त लिंक",ownlinknote:"इस लिंक को सिर्फ अपने फ़ोन में बुकमार्क करें, ग्राहकों को न दें।"});
 Object.assign(T.ja,{save:"保存",saved:"保存しました",shoplbl:"ホテル／レストラン名",biolbl:"自己紹介（お客様に表示される短い紹介文）",ownlink:"オーナーページの非公開リンク",ownlinknote:"このリンクはご自身のスマホにだけブックマークし、お客様には共有しないでください。"});
+Object.assign(T.bn,{authLogin:"লগইন",authRegister:"নিবন্ধন",regBtn:"অ্যাকাউন্ট খুলুন",pwHint:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",forgot:"পাসওয়ার্ড ভুলে গেছেন?",resetSent:"পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে (স্প্যামও দেখুন)।",verifyTitle:"ইমেইল যাচাই করুন",verifyText:"নিচের ইমেইলে একটা যাচাইয়ের লিংক পাঠানো হয়েছে। লিংকটা চাপুন (না পেলে স্প্যাম ফোল্ডার দেখুন), তারপর নিচের বাটন চাপুন।",iverified:"আমি যাচাই করেছি, চালিয়ে যান",resend:"আবার ইমেইল পাঠান",sentAgain:"যাচাইয়ের ইমেইল আবার পাঠানো হয়েছে।",notYet:"এখনো যাচাই হয়নি। ইমেইলের লিংক চেপে আবার চেষ্টা করুন।",shopNotFound:"এই দোকান পাওয়া যায়নি। QR আবার স্ক্যান করুন।",migrate:"পুরোনো মেনু ও টেবিল কপি করুন",migrated:"কপি হয়ে গেছে",eExists:"এই ইমেইলে আগে অ্যাকাউন্ট খোলা আছে। লগইন করুন।",eWeak:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",eBad:"ইমেইল ঠিক নয়।",eCreds:"ইমেইল বা পাসওয়ার্ড ভুল।",eMany:"অনেকবার চেষ্টা করা হয়েছে। একটু পরে আবার চেষ্টা করুন।",eOther:"কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",eName:"দোকানের নাম লিখুন।"});
+Object.assign(T.en,{authLogin:"Log in",authRegister:"Register",regBtn:"Create account",pwHint:"Password (at least 6 characters)",forgot:"Forgot password?",resetSent:"A password reset link was sent to your email (check spam too).",verifyTitle:"Verify your email",verifyText:"A verification link was sent to the email below. Tap the link (check spam if you do not see it), then press the button below.",iverified:"I verified, continue",resend:"Resend email",sentAgain:"Verification email sent again.",notYet:"Not verified yet. Tap the link in your email and try again.",shopNotFound:"This shop was not found. Please scan the QR again.",migrate:"Copy old menu and tables",migrated:"Copied",eExists:"An account with this email already exists. Please log in.",eWeak:"Password must be at least 6 characters.",eBad:"The email is not valid.",eCreds:"Wrong email or password.",eMany:"Too many attempts. Please try again later.",eOther:"Something went wrong. Please try again.",eName:"Please enter the shop name."});
 const LOC={bn:"bn-BD",en:"en-GB",ar:"ar",zh:"zh-CN",hi:"hi-IN",ja:"ja-JP"};
 const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
 const FLOW=["Received","Preparing","Ready","Delivered"];
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(/^#table\d+$/.test(location.hash)?"cust":"own"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
+let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(new URLSearchParams(location.search).get("s")?"cust":"own"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
 let myTable=(location.hash.match(/^#table(\d+)$/)||[])[1]||"1";
 let baseUrl=location.origin+location.pathname;
 const $=s=>document.querySelector(s),t=k=>(T[lang]&&T[lang][k]!==undefined?T[lang][k]:T.en[k]);
 const nm=n=>(n&&(n[lang]||n.en||n.bn))||"";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isOwner=()=>!!user&&!user.isAnonymous&&user.email===OWNER_EMAIL;
+const isOwner=()=>!!user&&!user.isAnonymous&&user.emailVerified;
+// দোকানের পরিচয়: কাস্টমারের লিংকে ?s=দোকানের-আইডি থাকে, মালিকের ক্ষেত্রে তার নিজের আইডি
+const custShop=(new URLSearchParams(location.search).get("s")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+const sid=()=>custShop||(user&&!user.isAnonymous?user.uid:"");
+const shopDoc=(c,id)=>doc(db,"shops",sid(),c,id);
+const shopCol=c=>collection(db,"shops",sid(),c);
+const ownerHere=()=>isOwner()&&(!custShop||custShop===user.uid);
+let pendingName="",shopLoaded=false,shopExists=false,authTab="login",authNote="",migrated=false;
 const total=o=>o.items.reduce((s,i)=>s+i.p*i.q,0);
 const err=e=>{lastErr=e&&e.message?e.message:String(e);console.error(e);render()};
 const safeImg=s=>typeof s==="string"&&s.startsWith("data:image/jpeg;base64,")&&s.length<200000&&/^[A-Za-z0-9+\/=:;,]+$/.test(s);
 const pic=(m,sz=56)=>safeImg(m.img)?`<img src="${m.img}" alt="" style="width:${sz}px;height:${sz}px;object-fit:cover;vertical-align:middle">`:esc(m.e||"🍽️");
 const isClosed=()=>{const x=TABLES.find(y=>y.id===myTable);return !!x&&!x.on};
-const tLink=id=>baseUrl+"#table"+id;
+const tLink=id=>baseUrl+"?s="+sid()+"#table"+id;
 
 // ---------- লগইন ও লাইভ ডেটা ----------
-onAuthStateChanged(auth,u=>{user=u;if(!u){signInAnonymously(auth).catch(err);return}resub();render()});
+onAuthStateChanged(auth,u=>{
+  user=u;
+  if(!u){if(custShop){signInAnonymously(auth).catch(err)}else{resub();render()}return}
+  if(!u.isAnonymous)ensureShop(u);
+  resub();render();
+});
+const newTopic=()=>"ss-"+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,"0")).join("");
+async function ensureShop(u){
+  try{
+    const r=await getDoc(doc(db,"shops",u.uid));
+    if(!r.exists())await setDoc(doc(db,"shops",u.uid),{name:pendingName||"",bio:"",ntfy:(u.email===LEGACY_EMAIL?LEGACY_NTFY:newTopic()),createdAt:Date.now()});
+  }catch(e){console.error(e)}
+}
 function resub(){
   unsubs.forEach(f=>f());unsubs=[];seen=null;
-  unsubs.push(onSnapshot(collection(db,"menu"),s=>{MENU=s.docs.map(d=>d.data()).sort((a,b)=>(a.o||0)-(b.o||0));render()},err));
-  unsubs.push(onSnapshot(collection(db,"tables"),s=>{TABLES=s.docs.map(d=>d.data()).sort((a,b)=>+a.id-+b.id);render()},err));
-  unsubs.push(onSnapshot(doc(db,"shop","info"),s=>{SHOP=s.exists()?{name:"",bio:"",...s.data()}:{name:"",bio:""};render()},()=>{}));
-  const q=isOwner()?query(collection(db,"orders"),orderBy("at","desc")):query(collection(db,"orders"),where("uid","==",user.uid));
+  MENU=[];TABLES=[];orders=[];SHOP={name:"",bio:"",ntfy:""};shopLoaded=false;shopExists=false;
+  if(!sid())return;
+  unsubs.push(onSnapshot(shopCol("menu"),s=>{MENU=s.docs.map(d=>d.data()).sort((a,b)=>(a.o||0)-(b.o||0));render()},err));
+  unsubs.push(onSnapshot(shopCol("tables"),s=>{TABLES=s.docs.map(d=>d.data()).sort((a,b)=>+a.id-+b.id);render()},err));
+  unsubs.push(onSnapshot(doc(db,"shops",sid()),s=>{shopLoaded=true;shopExists=s.exists();SHOP=s.exists()?{name:"",bio:"",ntfy:"",...s.data()}:{name:"",bio:"",ntfy:""};render()},()=>{}));
+  if(!user||(!user.isAnonymous&&!isOwner()))return;
+  const q=ownerHere()?query(shopCol("orders"),orderBy("at","desc")):query(shopCol("orders"),where("uid","==",user.uid));
   unsubs.push(onSnapshot(q,s=>{
     orders=s.docs.map(d=>d.data());
-    if(isOwner()){
+    if(ownerHere()){
       if(seen&&soundOn&&orders.some(o=>!seen.has(o.id)&&o.status==="Received"))beep();
       seen=new Set(orders.map(o=>o.id));
       const n=orders.filter(o=>o.status==="Received").length;
@@ -151,7 +182,7 @@ function resub(){
     render();
   },err));
 }
-const setO=(o,patch)=>updateDoc(doc(db,"orders",o.id),patch).catch(err);
+const setO=(o,patch)=>updateDoc(shopDoc("orders",o.id),patch).catch(err);
 
 // ---------- কাস্টমার ----------
 const cartItems=()=>MENU.filter(m=>cart[m.id]&&m.a!==false).map(m=>({id:m.id,n:m.n,p:m.p,q:cart[m.id]}));
@@ -162,10 +193,11 @@ async function place(){
   const id="o"+Date.now()+Math.random().toString(36).slice(2,6);
   const o={id,uid:user.uid,table:myTable,items,note:($("#note")?.value||"").slice(0,120),status:"Received",eta:15,payReq:"",at:Date.now()};
   cart={};
-  try{await setDoc(doc(db,"orders",id),o);notifyOwner(o)}
+  try{await setDoc(shopDoc("orders",id),o);notifyOwner(o)}
   catch(e){cart=Object.fromEntries(items.map(i=>[i.id,i.q]));if(e&&e.code==="permission-denied"){lastErr=t("stale");render()}else err(e)}
 }
 function custView(){
+  if(shopLoaded&&!shopExists)return `<div class="card">${t("shopNotFound")}</div>`;
   const mine=orders.filter(o=>o.table===myTable&&o.status!=="Closed").sort((a,b)=>b.at-a.at);
   const ids=TABLES.map(x=>x.id);if(!ids.includes(myTable))ids.push(myTable);
   let h=`<div class="card row"><b>${t("table")} ${esc(myTable)}</b><select id="tsel" style="width:auto">${ids.map(n=>`<option ${n===myTable?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`;
@@ -187,8 +219,57 @@ function custView(){
 }
 
 // ---------- মালিক ----------
-function loginView(){
-  return `<div class="card"><b>${t("login")}</b><input id="le" type="email" placeholder="${t("email")}" style="margin:6px 0"><input id="lp" type="password" placeholder="${t("pw")}" style="margin-bottom:6px"><button class="p" id="login">${t("login")}</button>${loginErr?`<div class="err">${esc(loginErr)}</div>`:""}</div>`;
+function authView(){
+  const reg=authTab==="register";
+  return `<div class="card"><div class="seg"><button data-atab="login" class="${reg?"":"on"}">${t("authLogin")}</button><button data-atab="register" class="${reg?"on":""}">${t("authRegister")}</button></div>`+
+    (reg?`<input id="rs" maxlength="40" placeholder="${t("shoplbl")}" style="margin-bottom:8px"><input id="re" type="email" placeholder="${t("email")}" style="margin-bottom:8px"><input id="rp" type="password" placeholder="${t("pwHint")}" style="margin-bottom:10px"><button class="p" id="register" style="width:100%">${t("regBtn")}</button>`
+    :`<input id="le" type="email" placeholder="${t("email")}" style="margin-bottom:8px"><input id="lp" type="password" placeholder="${t("pw")}" style="margin-bottom:10px"><button class="p" id="login" style="width:100%">${t("authLogin")}</button><div style="margin-top:10px"><button id="forgot" style="border:none;box-shadow:none;background:none;padding:0;color:var(--pri);text-decoration:underline">${t("forgot")}</button></div>`)+
+    (loginErr?`<div class="err" style="margin-top:8px">${esc(loginErr)}</div>`:"")+(authNote?`<div class="done" style="margin-top:8px">${esc(authNote)}</div>`:"")+`</div>`;
+}
+function verifyView(){
+  return `<div class="card"><b>${t("verifyTitle")}</b><p class="mut">${t("verifyText")}</p><p><b class="raw">${esc(user.email||"")}</b></p><button class="p" id="iverified" style="width:100%">${t("iverified")}</button><div class="row" style="margin-top:10px;justify-content:flex-start"><button id="resend">${t("resend")}</button><button id="logout">${t("logout")}</button></div>`+
+    (loginErr?`<div class="err" style="margin-top:8px">${esc(loginErr)}</div>`:"")+(authNote?`<div class="done" style="margin-top:8px">${esc(authNote)}</div>`:"")+`</div>`;
+}
+const authMsg=c=>({"auth/email-already-in-use":t("eExists"),"auth/weak-password":t("eWeak"),"auth/invalid-email":t("eBad"),"auth/invalid-credential":t("eCreds"),"auth/wrong-password":t("eCreds"),"auth/user-not-found":t("eCreds"),"auth/too-many-requests":t("eMany")}[c]||t("eOther"));
+async function doLogin(){
+  loginErr="";authNote="";const em=($("#le").value||"").trim(),pw=$("#lp").value||"";
+  if(!em||!pw){loginErr=t("eCreds");render();return}
+  try{await signInWithEmailAndPassword(auth,em,pw)}catch(x){loginErr=authMsg(x.code);render()}
+}
+async function doRegister(){
+  loginErr="";authNote="";
+  const shopN=($("#rs").value||"").trim().slice(0,40),em=($("#re").value||"").trim(),pw=$("#rp").value||"";
+  if(!shopN){loginErr=t("eName");render();return}
+  if(pw.length<6){loginErr=t("eWeak");render();return}
+  pendingName=shopN;
+  try{const c=await createUserWithEmailAndPassword(auth,em,pw);try{await sendEmailVerification(c.user)}catch(e){console.error(e)}}
+  catch(x){loginErr=authMsg(x.code);render()}
+}
+async function doForgot(){
+  loginErr="";authNote="";const em=($("#le").value||"").trim();
+  if(!em){loginErr=t("eBad");render();return}
+  try{await sendPasswordResetEmail(auth,em);authNote=t("resetSent")}catch(x){loginErr=authMsg(x.code)}
+  render();
+}
+async function doResend(){loginErr="";authNote="";try{await sendEmailVerification(auth.currentUser);authNote=t("sentAgain")}catch(x){loginErr=authMsg(x.code)}render()}
+async function doVerified(){
+  loginErr="";authNote="";
+  try{
+    await auth.currentUser.reload();await auth.currentUser.getIdToken(true);user=auth.currentUser;
+    if(user.emailVerified){await ensureShop(user);resub()}else authNote=t("notYet");
+  }catch(x){loginErr=authMsg(x.code)}
+  render();
+}
+async function migrateLegacy(){
+  try{
+    const [m,tb,sh]=await Promise.all([getDocs(collection(db,"menu")),getDocs(collection(db,"tables")),getDoc(doc(db,"shop","info"))]);
+    const bt=writeBatch(db);
+    m.docs.forEach(d=>bt.set(shopDoc("menu",d.id),d.data()));
+    tb.docs.forEach(d=>bt.set(shopDoc("tables",d.id),d.data()));
+    await bt.commit();
+    if(sh.exists()){const x=sh.data();await updateDoc(doc(db,"shops",sid()),{name:String(x.name||"").slice(0,40),bio:String(x.bio||"").slice(0,300)})}
+    migrated=true;render();setTimeout(()=>{migrated=false;render()},3000);
+  }catch(e){err(e)}
 }
 let ownTab="home",menuSub="food",catFilter="all",SHOP={name:"",bio:""},shopSaved=false;
 function liveCard(o){
@@ -210,11 +291,12 @@ function menuTab(){
   if(menuSub==="food")h+=menuEditor();
   else if(menuSub==="tables")h+=tablesEditor();
   else h+=`<h2>${t("subSettings")}</h2><div class="card"><div class="mut">${t("shoplbl")}</div><input id="sn" maxlength="40" value="${esc(SHOP.name)}" placeholder="Smart Serve"><div class="mut" style="margin-top:10px">${t("biolbl")}</div><textarea id="sb" rows="4" maxlength="300">${esc(SHOP.bio)}</textarea><div style="margin-top:10px;display:flex;align-items:center;gap:10px"><button class="p" id="saveshop">${t("save")}</button>${shopSaved?`<span class="done">${t("saved")}</span>`:""}</div></div>`+
-    `<div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${NTFY_TOPIC}</div></div><p><button id="logout">${t("logout")}</button></p>`;
+    `<div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${esc(SHOP.ntfy||"")}</div></div><p><button id="logout">${t("logout")}</button></p>`+((user&&user.email===LEGACY_EMAIL)?`<div class="card"><button id="migrate">${t("migrate")}</button>${migrated?` <span class="done">${t("migrated")}</span>`:""}</div>`:"");
   return h;
 }
 function ownView(){
-  if(!isOwner())return loginView();
+  if(!user||user.isAnonymous)return authView();
+  if(!user.emailVerified)return verifyView();
   const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
   const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
   const fresh=orders.filter(o=>o.status==="Received").length;
@@ -257,7 +339,7 @@ function menuEditor(){
   return dl+`<h2>${t("editmenu")}</h2>`+MENU.map(m=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;gap:12px"><div class="pic" style="width:56px;height:56px;font-size:26px">${pic(m,56)}</div><div><div style="font-weight:600">${esc(nm(m.n))}</div><div class="mut">${m.a===false?t("soldout"):t("avail")}</div></div></div><div class="qty"><input type="number" min="1" value="${+m.p}" data-mp="${esc(m.id)}" style="width:84px"><label class="btn">📷<input type="file" accept="image/*" data-mphoto="${esc(m.id)}" hidden></label><button data-mdel="${esc(m.id)}">🗑️</button></div></div><div class="row" style="margin-top:10px"><input list="catlist" value="${esc(m.c||"")}" placeholder="${t("catph")}" data-mc="${esc(m.id)}"><button data-mtog="${esc(m.id)}" style="white-space:nowrap">${m.a===false?t("markavail"):t("marksold")}</button></div></div>`).join("")+
   `<div class="card"><b>${t("newitem")}</b><input id="nn" placeholder="${t("iname")}" style="margin:8px 0"><input id="nc" list="catlist" placeholder="${t("catph")}" style="margin-bottom:8px"><div class="row"><input id="ne" placeholder="🍕" style="width:70px"><label class="btn">${newImg?"✅":"📷"}<input type="file" accept="image/*" id="nf" hidden></label><input id="np" type="number" min="1" placeholder="${t("price")}"><button class="p" id="madd">${t("add")}</button></div></div>`;
 }
-const saveItem=m=>setDoc(doc(db,"menu",m.id),m).catch(err);
+const saveItem=m=>setDoc(shopDoc("menu",m.id),m).catch(err);
 function addItem(){
   const n=$("#nn").value.trim().slice(0,40),p=Math.round(+$("#np").value),e=($("#ne").value.trim()||"🍽️").slice(0,4);
   if(!n||!(p>0)||p>100000)return;
@@ -268,12 +350,12 @@ function addItem(){
 function addTable(){
   const s=Math.min(50,Math.max(1,Math.round(+$("#ts").value)||4)),l=($("#tl").value||"").trim().slice(0,20);
   const id=String(Math.max(0,...TABLES.map(x=>+x.id||0))+1);
-  setDoc(doc(db,"tables",id),{id,seats:s,loc:l,on:true}).catch(err);
+  setDoc(shopDoc("tables",id),{id,seats:s,loc:l,on:true}).catch(err);
   $("#ts").value="";$("#tl").value="";qrOpen=id;
 }
 function seed(){
   SAMPLE.forEach((m,i)=>saveItem({...m,o:i}));
-  for(let i=1;i<=8;i++)setDoc(doc(db,"tables",String(i)),{id:String(i),seats:4,loc:"",on:true}).catch(err);
+  for(let i=1;i<=8;i++)setDoc(shopDoc("tables",String(i)),{id:String(i),seats:4,loc:"",on:true}).catch(err);
 }
 function dlQR(id){
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([makeQR(tLink(id))],{type:"image/svg+xml"}));
@@ -300,7 +382,7 @@ function dayLabel(k){const[y,m,d]=k.split("-").map(Number);try{return new Date(y
 const hm=ts=>{try{return new Date(ts).toLocaleTimeString(LOC[lang],{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
 const ask=(k,n)=>window.confirm(t(k).replace("{n}",n));
 async function delOrders(list){
-  try{for(let i=0;i<list.length;i+=400){const bt=writeBatch(db);list.slice(i,i+400).forEach(o=>bt.delete(doc(db,"orders",o.id)));await bt.commit()}}catch(e){err(e)}
+  try{for(let i=0;i<list.length;i+=400){const bt=writeBatch(db);list.slice(i,i+400).forEach(o=>bt.delete(shopDoc("orders",o.id)));await bt.commit()}}catch(e){err(e)}
 }
 let weeksShown=4;
 function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
@@ -364,9 +446,10 @@ function printCards(ids){
 
 // ---------- ফোনে নোটিফিকেশন (ntfy) ----------
 function notifyOwner(o){
+  if(!SHOP.ntfy)return;
   try{
     fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({topic:NTFY_TOPIC,title:"🍽️ নতুন অর্ডার: টেবিল "+o.table,message:total(o)+" টাকা · "+o.items.reduce((n,i)=>n+i.q,0)+" আইটেম",priority:4,tags:["bell"]})}).catch(()=>{});
+      body:JSON.stringify({topic:SHOP.ntfy,title:"🍽️ নতুন অর্ডার: টেবিল "+o.table,message:total(o)+" টাকা · "+o.items.reduce((n,i)=>n+i.q,0)+" আইটেম",priority:4,tags:["bell"]})}).catch(()=>{});
   }catch(e){}
 }
 
@@ -394,7 +477,7 @@ document.addEventListener("visibilitychange",()=>{if(soundOn&&document.visibilit
 // ---------- হোটেলের নাম ও বায়ো সেভ ----------
 async function saveShop(){
   const name=($("#sn").value||"").trim().slice(0,40),bio=($("#sb").value||"").trim().slice(0,300);
-  try{await setDoc(doc(db,"shop","info"),{name,bio});shopSaved=true;render();setTimeout(()=>{shopSaved=false;render()},2500)}catch(e){err(e)}
+  try{await updateDoc(doc(db,"shops",sid()),{name,bio});shopSaved=true;render();setTimeout(()=>{shopSaved=false;render()},2500)}catch(e){err(e)}
 }
 
 // ---------- বাংলা অঙ্ক ----------
@@ -406,19 +489,19 @@ function bnDigits(root){
 }
 
 // ---------- স্ক্রিন আঁকা ----------
-const FIELDS=["note","nn","nc","ne","np","ts","tl","le","lp","sn","sb"];
+const FIELDS=["note","nn","nc","ne","np","ts","tl","le","lp","sn","sb","rs","re","rp"];
 function render(){
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea"))return;
   $("#lang").value=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.lang=lang;
-  $("#shopname").textContent=SHOP.name||"Smart Serve";
+  $("#shopname").textContent=(mode==="cust"&&SHOP.name)?SHOP.name:"Smart Serve";
   const bioEl=$("#bio");bioEl.textContent=SHOP.bio||"";bioEl.style.display=(mode==="cust"&&SHOP.bio)?"block":"none";
-  document.querySelector(".tabs").style.display=isOwner()?"":"none";
-  if(!isOwner())document.title=SHOP.name||"Smart Serve";
+  document.querySelector(".tabs").style.display=ownerHere()?"":"none";
+  if(!isOwner())document.title=(mode==="cust"&&SHOP.name)?SHOP.name:"Smart Serve";
   $("#tc").textContent=t("cust");$("#to").textContent=t("own");
   $("#tc").className=mode==="cust"?"on":"";$("#to").className=mode==="own"?"on":"";
   const keep=FIELDS.map(i=>{const el=$("#"+i);return el?el.value:null});
-  $("#app").innerHTML=(user?(mode==="cust"?custView():ownView()):`<div class="mut">${t("wait")}</div>`)+(lastErr?`<p class="err">${esc(lastErr)}</p>`:"");
+  $("#app").innerHTML=(user?(mode==="cust"?custView():ownView()):(custShop?`<div class="mut">${t("wait")}</div>`:authView()))+(lastErr?`<p class="err">${esc(lastErr)}</p>`:"");
   if(lang==="bn")bnDigits($("#app"));
   FIELDS.forEach((i,j)=>{if(keep[j]!==null&&$("#"+i))$("#"+i).value=keep[j]});
 }
@@ -426,10 +509,16 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(b.id==="tc")mode="cust";else if(b.id==="to")mode="own";
   else if(b.id==="send")return place();
-  else if(b.id==="login"){loginErr="";signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value).catch(x=>{loginErr=x.code||"error";render()});return}
+  else if(b.id==="login"){doLogin();return}
+  else if(b.id==="register"){doRegister();return}
+  else if(b.id==="forgot"){doForgot();return}
+  else if(b.id==="iverified"){doVerified();return}
+  else if(b.id==="resend"){doResend();return}
+  else if(b.id==="migrate"){migrateLegacy();return}
+  else if(d.atab){authTab=d.atab;loginErr="";authNote=""}
   else if(b.id==="sound")return enableSound();
   else if(b.id==="saveshop")return saveShop();
-  else if(b.id==="logout"){signOut(auth);mode=/^#table\d+$/.test(location.hash)?"cust":"own";return}
+  else if(b.id==="logout"){signOut(auth);mode=custShop?"cust":"own";return}
   else if(b.id==="sample")return seed();
   else if(b.id==="madd")return addItem();
   else if(b.id==="tadd")return addTable();
@@ -438,7 +527,7 @@ document.addEventListener("click",e=>{
   else if(d.close)return setO({id:d.close},{status:"Closed"});
   else if(d.pay){const[i,p]=d.pay.split(":");return setO({id:i},{payReq:p})}
   else if(d.mtog){const m=MENU.find(x=>x.id===d.mtog);if(m)return saveItem({...m,a:m.a===false})}
-  else if(d.mdel)return deleteDoc(doc(db,"menu",d.mdel)).catch(err);
+  else if(d.mdel)return deleteDoc(shopDoc("menu",d.mdel)).catch(err);
   else if(d.range){topRange=d.range}
   else if(d.ot){ownTab=d.ot;window.scrollTo(0,0)}
   else if(d.cat){catFilter=d.cat}
@@ -449,8 +538,8 @@ document.addEventListener("click",e=>{
   else if(d.ddel){const l=orders.filter(o=>dayKey(o.at)===d.ddel);if(l.length&&ask("confday",l.length))delOrders(l);return}
   else if(b.id==="delall"){if(orders.length&&ask("confall",orders.length)&&ask("confall2",orders.length))delOrders(orders.slice());return}
   else if(d.qr)qrOpen=qrOpen===d.qr?"":d.qr;
-  else if(d.ton){const x=TABLES.find(y=>y.id===d.ton);if(x)return updateDoc(doc(db,"tables",x.id),{on:!x.on}).catch(err)}
-  else if(d.tdel)return deleteDoc(doc(db,"tables",d.tdel)).catch(err);
+  else if(d.ton){const x=TABLES.find(y=>y.id===d.ton);if(x)return updateDoc(shopDoc("tables",x.id),{on:!x.on}).catch(err)}
+  else if(d.tdel)return deleteDoc(shopDoc("tables",d.tdel)).catch(err);
   else if(d.tdl)return dlQR(d.tdl);
   else if(d.tprint){printCards([d.tprint]);return}
   else if(b.id==="printall"){printCards(null);return}
@@ -463,12 +552,12 @@ document.addEventListener("change",e=>{
   if(el.type==="file"){const f=el.files[0];el.blur();if(!f)return;
     shrink(f).then(u=>{if(d.mphoto){const m=MENU.find(x=>x.id===d.mphoto);if(m)saveItem({...m,img:u})}else{newImg=u;render()}}).catch(err);return}
   if(el.id==="rn"){shopName=el.value.trim().slice(0,40)||"Smart Serve";try{localStorage.setItem("shopName",shopName)}catch(e){}el.blur();render();return}
-  if(el.id==="tb"){baseUrl=el.value.trim().split("#")[0]||baseUrl;el.blur();render();return}
+  if(el.id==="tb"){baseUrl=el.value.trim().split("#")[0].split("?")[0]||baseUrl;el.blur();render();return}
   if(el.id==="tsel"){myTable=el.value;render();return}
   if(d.eta){const v=Math.min(90,Math.max(1,Math.round(+el.value)||1));el.blur();setO({id:d.eta},{eta:v});return}
   if(d.mp){const m=MENU.find(x=>x.id===d.mp);if(m){el.blur();saveItem({...m,p:Math.min(100000,Math.max(1,Math.round(+el.value)||m.p))})}}
 });
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];mode="cust";render()}});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];if(custShop||ownerHere())mode="cust";render()}});
 render();
 </script>
 </body>
