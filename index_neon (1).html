@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Smart Serve</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Serif+Bengali:wght@700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F4EFFB">
+<style>
+:root{color-scheme:light;--ink:#170B2E;--sh:#170B2E;--page:linear-gradient(180deg,#F9F6FF,#EFE7FA);--card:#fff;--field:#fff;--tint:#FBE9A8;--tx:#120826;--mut:#54456F;--bd:rgba(23,11,46,.22);--pri:#4A1FA8;--price:#4A1FA8;--onpri:#fff;--brass:#F5C542;--ok:#1F7A45;--danger:#B3261E;--ph:#8D7FA8;--h1g:linear-gradient(180deg,#7B49EA,#2A0F66);--h1s:rgba(255,214,102,.95);--fh:"Cinzel Decorative","Noto Serif Bengali","Tiro Bangla",serif;--shine:linear-gradient(180deg,#6B3DE0 0%,#4A1FA8 55%,#33127F 100%);--gold:linear-gradient(180deg,#FFF3C4,#F7D774 60%,#E9B93C);--edge:linear-gradient(135deg,#6B3DE0 0%,#8E63F2 20%,#FFF3B0 36%,#F7D774 46%,#C9921A 58%,#6B3DE0 76%,#3F1A9A 100%);--hi:rgba(255,255,255,.65);--lo:rgba(0,0,0,.10);--uif:none}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#B9A3F5;--sh:#000;--page:linear-gradient(180deg,#150B2E,#0A0515);--card:#1F1538;--field:#150E2B;--tx:#F4EEFF;--mut:#BBAEDB;--bd:rgba(185,163,245,.28);--pri:#B79BFF;--price:#F7D774;--ok:#6CCB92;--danger:#FF8A80;--ph:#8C7FB0;--h1g:linear-gradient(180deg,#FFF0A8,#E3B341);--h1s:rgba(0,0,0,.65);--shine:linear-gradient(180deg,#8E63F2 0%,#5B2FD0 55%,#3E1BA6 100%);--hi:rgba(255,255,255,.14);--lo:rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+#bgimg{position:fixed;inset:0;z-index:-1;display:none}
+body{margin:0 auto;background:var(--page);background-attachment:fixed;color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.65;max-width:560px;padding:18px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hasimg .brand{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.logo{flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+h1{font-family:var(--fh);font-size:23px;font-weight:900;line-height:1.25;margin:0;overflow-wrap:anywhere;letter-spacing:.4px;background:var(--h1g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 var(--h1s))}
+#lang{width:auto;flex:none;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.orn{position:relative;height:18px;margin:0 0 14px}
+.orn::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#A77B14 14%,#FFE27A 50%,#A77B14 86%,transparent)}
+.orn::after{content:"";position:absolute;left:14%;right:14%;top:13px;height:1px;background:linear-gradient(90deg,transparent,#C9921A,transparent)}
+.orn i{position:absolute;left:50%;top:2px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#FFF0A8,#C9921A);border:2px solid var(--sh);z-index:1}
+.bio{display:none;margin-bottom:16px;filter:drop-shadow(0 5px 8px rgba(74,31,168,.32))}
+.bf{padding:2px 2px 5px;background:linear-gradient(to top,rgba(0,0,0,.34) 5px,transparent 5px),var(--edge);background-size:100% 100%,240% 240%;animation:glint 7s linear infinite;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.bi{position:relative;padding:12px 18px 12px 26px;background-color:var(--card);background-image:linear-gradient(rgba(107,61,224,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(107,61,224,.08) 1px,transparent 1px);background-size:14px 14px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);font-size:14px;font-weight:500;color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere}
+.bi::before{content:"";position:absolute;left:12px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--brass);box-shadow:0 0 8px var(--brass)}
+.tbrow{display:flex;justify-content:flex-end;margin:2px 0 8px}
+.tbwrap{filter:drop-shadow(0 4px 8px rgba(74,31,168,.35))}
+.tbf{padding:2px 2px 5px;background:linear-gradient(to top,rgba(0,0,0,.34) 5px,transparent 5px),var(--edge);background-size:100% 100%,240% 240%;animation:glint 7s linear infinite;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.tbi{display:flex;align-items:center;gap:10px;padding:4px 18px 4px 16px;background:var(--card);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.tb-l{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.6px}
+.tb-n{font-size:28px;font-weight:900;line-height:1.15;background:var(--h1g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tbsel{width:auto;border:none;background:none;box-shadow:none;padding:0;font-size:24px;font-weight:900;color:var(--tx);border-radius:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--ink);box-shadow:none}
+.sw.sel{outline:3px solid var(--brass);outline-offset:2px}
+h2{font-size:20px;font-weight:800;margin:24px 0 12px}
+.hasimg h2{display:inline-block;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;border-radius:12px;padding:0 14px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tabs,.seg{display:flex;gap:6px;padding:4px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;box-shadow:0 3px 0 rgba(0,0,0,.22);margin-bottom:16px}
+.tabs button,.seg button{flex:1;border:none;box-shadow:none;background:none;border-radius:11px;padding:8px;color:var(--mut)}
+.tabs button:active,.seg button:active{transform:none}
+.tabs button.on,.seg button.on{background:var(--shine);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+button,.btn{font:inherit;font-weight:700;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;color:var(--tx);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28),inset 0 1px 0 var(--hi);transition:transform .08s,box-shadow .08s}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,.28),inset 0 1px 0 var(--hi)}
+button.p,button.on{background:var(--shine) padding-box,var(--edge) border-box;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+button.p:active,button.on:active{box-shadow:0 0 0 rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.card,.item,.stat{--cut:12px;position:relative;background:linear-gradient(to top,rgba(0,0,0,.34) 5px,transparent 5px),var(--edge);border:none;border-radius:0;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.card::before,.item::before,.stat::before{content:"";position:absolute;inset:2px 2px 5px 2px;background:var(--card);clip-path:polygon(calc(var(--cut) - 2px) 0,calc(100% - var(--cut) + 2px) 0,100% calc(var(--cut) - 2px),100% calc(100% - var(--cut) + 2px),calc(100% - var(--cut) + 2px) 100%,calc(var(--cut) - 2px) 100%,0 calc(100% - var(--cut) + 2px),0 calc(var(--cut) - 2px));box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 6px var(--lo);z-index:0}
+.card::after,.item::after,.stat::after{content:"";position:absolute;right:6px;top:6px;width:9px;height:9px;background:radial-gradient(circle,#fff 0 28%,#FFE27A 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);z-index:2}
+.card>*,.item>*,.stat>*{position:relative;z-index:1}
+.stat::before{background:var(--gold)}
+.stat{color:#170B2E}
+.stat .mut{color:#4A3A10}
+.card{padding:14px 16px 17px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mut{color:var(--mut);font-size:13px;font-weight:500}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 4px 14px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border-radius:14px;padding:7px 18px}
+.menugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;filter:drop-shadow(0 6px 8px rgba(74,31,168,.28))}
+.item{--cut:10px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 12px 15px;margin:0}
+.item.sold{opacity:.6}
+.pic{width:84px;height:84px;border-radius:16px;border:2px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--gold);flex:none}
+.pic img{width:100%;height:100%;border-radius:0!important}
+.info{flex:1;min-width:0}
+.item .pic{width:100%;height:112px}
+.nm{font-size:15px;font-weight:800;line-height:1.35}
+.ctag{display:inline-block;margin:3px 0;padding:0 10px;border-radius:8px;border:1.5px solid var(--ink);background:var(--gold);color:#170B2E;font-size:12px;font-weight:700}
+.price{font-size:18px;font-weight:800;color:var(--price);line-height:1.4}
+.side{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;width:100%}
+.qty{display:flex;align-items:center;gap:8px}.qty b{min-width:20px;text-align:center;font-size:17px;font-weight:800}
+.qty .rnd{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;font-size:19px;line-height:1;box-shadow:none}
+.qty .rnd.pl{background:var(--shine);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.av{font-size:12px;color:var(--mut);font-weight:600}
+.soldtag{padding:3px 12px;border-radius:99px;border:2px solid var(--danger);color:var(--danger);font-size:13px;font-weight:700}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:var(--card);border-top:3px solid transparent;border-image:var(--edge) 1;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10;filter:var(--uif)}
+.nav button{position:relative;flex:1;border:none;box-shadow:none;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:10px 4px 8px;color:var(--mut)}
+.nav button:active{transform:none}
+.nav button.on{background:none;box-shadow:none;color:var(--pri);font-weight:800}
+.nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:0 0 4px 4px;background:var(--gold)}
+.cartbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:20;background:var(--card);border-top:3px solid transparent;border-image:var(--edge) 1;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 0 rgba(0,0,0,.08);filter:var(--uif)}
+.cartdetail{max-height:44vh;overflow:auto;margin-bottom:10px}
+.crow{padding:5px 0;border-bottom:1px dashed var(--bd)}
+.crow .nm2{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.crow .cp{min-width:46px;text-align:right}
+.cartdetail textarea{margin-top:8px}
+.cartsum{gap:10px}
+.sumbtn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:none;box-shadow:none;background:none;padding:0;text-align:left;color:var(--tx)}
+.sumbtn:active{transform:none;box-shadow:none}
+.cnt{min-width:28px;height:28px;border-radius:50%;background:var(--shine);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tot{margin-inline-start:auto;color:var(--price);font-size:17px}
+.dot{position:absolute;top:-6px;right:-12px;background:#D64545;color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:0 5px;min-width:16px;text-align:center;line-height:16px}
+.stat{padding:14px 16px 17px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.3;color:#3A1A8F}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--gold);color:#170B2E;border:1.5px solid var(--ink);font-size:12px;font-weight:700}
+input,select,textarea{font:inherit;font-weight:500;width:100%;padding:10px 12px;border-radius:12px;border:2px solid transparent;background:linear-gradient(var(--field),var(--field)) padding-box,var(--edge) border-box;color:var(--tx);box-shadow:inset 0 2px 4px var(--lo)}
+input::placeholder,textarea::placeholder{color:var(--ph)}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(245,197,66,.6),inset 0 2px 4px var(--lo)}
+input[type=range]{padding:0;border:none;background:none;box-shadow:none;accent-color:var(--pri);height:28px}
+.pw{position:relative;margin-bottom:8px}
+.pw input{padding-right:48px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:none;box-shadow:none;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.eye:active{transform:translateY(-50%);box-shadow:none}
+.authwrap{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:52vh;padding:10px 0}
+.authwrap .card{width:100%;max-width:420px}
+.tagline{display:inline-block;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;border-radius:99px;padding:2px 16px;margin-bottom:16px;font-size:13px;color:var(--mut);text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{height:62px;border-radius:12px;padding:0 4px 4px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);display:flex;align-items:flex-end;justify-content:center;background-size:cover;background-position:center;box-shadow:none}
+.tile.none span{color:var(--tx);text-shadow:none}
+.tile.sel{outline:3px solid var(--brass);outline-offset:2px}
+.done{color:var(--ok);font-weight:700}.err{color:var(--danger);font-size:13px;font-weight:600}.qrbox svg{width:100%;height:100%;display:block}
+#ui{filter:var(--uif)}
+@keyframes glint{0%{background-position:0 0,0% 0%}100%{background-position:0 0,100% 100%}}
+@media (prefers-reduced-motion:reduce){.bf,.tbf{animation:none}}
+#printarea{display:none}
+@media print{
+  body>*:not(#printarea){display:none!important}
+  body{background:#fff!important;color:#000!important;max-width:none;padding:0;margin:0}
+  #printarea{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:6mm}
+  .pcard{border:2px dashed #888;border-radius:12px;padding:7mm;text-align:center;break-inside:avoid;color:#000;background:#fff}
+  .pname{font-size:20px;font-weight:700}
+  .pqr{width:55mm;height:55mm;margin:5mm auto}.pqr svg{width:100%;height:100%;display:block}
+  .ptable{font-size:22px;font-weight:700}.pnote{font-size:12px;margin-top:4px;line-height:1.5}
+}
+
+/* ===== SMART SERVE: NEON PURPLE + GLOSSY FOOD THEME ===== */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:radial-gradient(ellipse at 12% 12%,rgba(111,36,255,.22),transparent 34%),radial-gradient(ellipse at 92% 38%,rgba(26,105,255,.16),transparent 32%),linear-gradient(180deg,#10051f 0%,#090313 100%);
+  --card:linear-gradient(145deg,rgba(35,13,67,.98),rgba(13,7,31,.99));
+  --field:#160b2d;--tx:#F8F2FF;--mut:#C3B1E6;--bd:rgba(180,112,255,.34);
+  --ink:#A855F7;--sh:#090313;--pri:#B78BFF;--price:#FFD84D;--ok:#43F39A;
+  --ph:#9C8AB8;--h1g:linear-gradient(180deg,#FFF2B0,#E9B83D);
+  --shine:linear-gradient(180deg,#B43CFF 0%,#7624D8 52%,#42118C 100%);
+  --gold:linear-gradient(145deg,#FFF0A6 0%,#F8D45A 48%,#C78A16 100%);
+  --edge:linear-gradient(135deg,#7B2CFF 0%,#D65CFF 24%,#FFF0A6 42%,#A63DFF 66%,#4B16A8 100%);
+  --hi:rgba(255,255,255,.22);--lo:rgba(0,0,0,.48);
+}
+body{background:var(--page)!important;background-attachment:fixed!important;color:var(--tx)}
+#bgimg{opacity:.28}
+.menugrid{gap:13px;filter:drop-shadow(0 7px 12px rgba(117,35,255,.34)) drop-shadow(0 0 5px rgba(159,65,255,.18))}
+.item{background:linear-gradient(135deg,#8C35FF 0%,#D45BFF 22%,#FFE68A 38%,#8C35FF 62%,#42118C 100%);filter:drop-shadow(0 0 5px rgba(170,65,255,.72));transition:filter .2s ease,transform .2s ease}
+.item::before{background:radial-gradient(ellipse at 50% 25%,rgba(137,55,255,.28),transparent 58%),linear-gradient(155deg,rgba(39,14,76,.99),rgba(12,6,29,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -8px 18px rgba(0,0,0,.32)}
+.item::after{background:radial-gradient(circle,#fff 0 20%,#FDE68A 45%,#C56BFF 78%);filter:drop-shadow(0 0 5px #D98BFF)}
+.item .pic{height:112px;border:2px solid rgba(224,185,255,.9);border-radius:16px;background:radial-gradient(ellipse at 50% 82%,rgba(255,211,85,.34),transparent 38%),radial-gradient(ellipse at 50% 42%,rgba(177,88,255,.48),transparent 68%),linear-gradient(145deg,#DCC4FF 0%,#8C62C8 48%,#E8C96A 100%);box-shadow:0 0 0 2px rgba(146,65,255,.35),0 0 13px rgba(173,75,255,.65),inset 0 2px 10px rgba(255,255,255,.45);}
+.item .pic img{object-fit:cover;filter:saturate(1.12) contrast(1.04)}
+.nm{color:#FFF9FF;text-shadow:0 1px 7px rgba(174,93,255,.3)}
+.price{color:#FFD84D;text-shadow:0 0 9px rgba(255,203,56,.28)}
+.av{color:#A8FFC9}
+.qty .rnd{border:1px solid rgba(207,151,255,.8);background:linear-gradient(180deg,#281044,#120820);color:#FFF;box-shadow:0 0 9px rgba(173,75,255,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.qty .rnd.pl{border:1px solid #58FFC0;background:linear-gradient(180deg,#20F39A,#07864F 58%,#045A38);box-shadow:0 0 12px rgba(28,255,158,.48),inset 0 1px 0 rgba(255,255,255,.48)}
+button.p,button.on,.tabs button.on,.seg button.on{background:linear-gradient(180deg,#B43CFF 0%,#7624D8 55%,#42118C 100%) padding-box,var(--edge) border-box;box-shadow:0 0 12px rgba(158,61,255,.38),inset 0 1px 0 rgba(255,255,255,.42)}
+.tabs,.seg,.tagline,.hasimg .brand,.hasimg h2{box-shadow:0 0 12px rgba(148,55,255,.22),inset 0 1px 0 rgba(255,255,255,.15)}
+.card,.stat{filter:drop-shadow(0 5px 10px rgba(113,38,255,.22))}
+.card::before{background:linear-gradient(145deg,rgba(39,14,76,.99),rgba(12,6,29,.99))}
+.stat::before{background:linear-gradient(145deg,#FFF0A6,#F8D45A 48%,#C78A16)}
+@media (hover:hover){.item:hover{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(184,76,255,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}}
+@media (prefers-reduced-motion:reduce){.item{transition:none}}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+<div id="bgimg"></div>
+<div id="ui">
+<div class="top"><div class="brand"><svg class="logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A47E6"/><stop offset="1" stop-color="#2D1068"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#D9A01E"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg1)" stroke="url(#lg2)" stroke-width="3"/><path d="M16 27L21 15L27 23L32 12L37 23L43 15L48 27Z" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5" stroke-linejoin="round"/><rect x="16" y="28" width="32" height="5" rx="1.5" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5"/><path d="M18 50A14 12 0 0 1 46 50Z" fill="#FFF7D6" stroke="#170B2E" stroke-width="1.5"/><rect x="15" y="50" width="34" height="3.5" rx="1.75" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.5"/><circle cx="32" cy="36.5" r="2.2" fill="url(#lg2)" stroke="#170B2E" stroke-width="1.2"/></svg><h1 id="shopname">Smart Serve</h1></div><select id="lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option></select></div>
+<div class="orn"><i></i></div>
+<div class="bio" id="bio"></div>
+<div class="tabs"><button id="tc"></button><button id="to"></button></div>
+<div id="app"></div>
+</div>
+<div id="printarea"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,orderBy,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== ১. এখানে Firebase থেকে পাওয়া কনফিগ বসান (README দেখুন) =====
+const firebaseConfig={apiKey:"AIzaSyD_7GYPfN4KG8NDuFNHEnYx99VArRrnPtY",authDomain:"smart-serve-7832e.firebaseapp.com",projectId:"smart-serve-7832e",storageBucket:"smart-serve-7832e.firebasestorage.app",messagingSenderId:"617919870755",appId:"1:617919870755:web:a3d68f69b9375117153e96"};
+// ===== ২. মালিকের ইমেইল (Firebase-এ যেই ইমেইলে মালিকের অ্যাকাউন্ট খুলবেন) =====
+const LEGACY_EMAIL="mshahadut794@gmail.com"; // আগের একক মালিকের ইমেইল (শুধু পুরোনো ডেটা কপির জন্য)
+// ফোন লক থাকলেও নোটিফিকেশনের জন্য (ntfy অ্যাপে এই নামটাই সাবস্ক্রাইব করতে হবে)
+const LEGACY_NTFY="smartserve-a2d50b5479352d89";
+
+const T={
+bn:{cust:"কাস্টমার",own:"মালিক",table:"টেবিল",menu:"মেনু",add:"যোগ",cart:"কার্ট",total:"মোট",tk:"টাকা",note:"নোট (যেমন: ঝাল কম)",send:"অর্ডার পাঠান",empty:"কার্ট খালি",
+Received:"অর্ডার পেয়েছি",Preparing:"রান্না হচ্ছে",Ready:"খাবার রেডি",Delivered:"পরিবেশন হয়েছে",eta:"আনুমানিক সময়",min:"মিনিট",cash:"ক্যাশ",card:"কার্ড",
+payreq:"পেমেন্টের অনুরোধ গেছে। ওয়েটার আসছে।",none:"এখনো কোনো অর্ডার নেই",paid:"পেমেন্ট চাইছে",open:"আজকের হিসাব",orders:"অর্ডার",
+editmenu:"মেনু বদলান",newitem:"নতুন খাবার যোগ করুন",iname:"খাবারের নাম",price:"দাম",tables:"টেবিল ও QR",qr:"QR",dl:"QR ডাউনলোড",addt:"নতুন টেবিল যোগ করুন",seats:"সিট",
+closed:"এই টেবিল এখন বন্ধ, অর্ডার নেওয়া যাচ্ছে না",base:"QR-এর লিংকের ঠিকানা",login:"মালিকের লগইন",email:"ইমেইল",pw:"পাসওয়ার্ড",logout:"লগআউট",sample:"নমুনা মেনু ও টেবিল বসান",Closed:"শেষ",closeo:"অর্ডার শেষ করুন",wait:"সংযোগ হচ্ছে...",soundon:"নতুন অর্ডারের আওয়াজ চালু করুন",soundnote:"চালু করলে নতুন অর্ডার এলে আওয়াজ হবে ও ফোন কাঁপবে। পেজ খোলা রাখতে হবে।",soundready:"আওয়াজ চালু আছে। পেজ খোলা রাখুন।",printall:"সব টেবিলের QR কার্ড প্রিন্ট করুন",prnt:"প্রিন্ট",shopname:"রেস্টুরেন্টের নাম (কার্ডে ছাপা হবে)",toomany:"একবারে সর্বোচ্চ ৮ রকম খাবার অর্ডার করা যায়। কিছু কমিয়ে আবার চেষ্টা করুন।",stale:"মেনু বা দাম বদলেছে। পেজ রিফ্রেশ করে আবার অর্ডার দিন।",soldout:"শেষ",avail:"আছে",marksold:"শেষ করুন",markavail:"আবার চালু করুন",topsell:"সবচেয়ে বেশি বিক্রি",today2:"আজ",alltime:"সব সময়",pcs:"টা",nosales:"এখনো কোনো বিক্রি নেই",daily:"প্রতিদিনের হিসাব",thismonth:"এই মাসে মোট",tapdetail:"ট্যাপ করলে খাবারের হিসাব দেখুন",more:"আরও পুরোনো দিন দেখুন",orderlist:"এই দিনের অর্ডারগুলো",delday:"এই দিনের সব হিসাব মুছুন",delall:"সব হিসাব মুছুন",confone:"এই অর্ডারটা ({n} টাকা) মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confday:"এই দিনের {n}টা অর্ডার মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",confall:"সব {n}টা অর্ডারের হিসাব মুছে ফেলবেন? চলমান অর্ডারও মুছে যাবে।",confall2:"সত্যিই নিশ্চিত? {n}টা অর্ডার চিরতরে মুছে যাবে, ফেরানো যাবে না।",thisweek:"এই সপ্তাহ",tapbar:"কোনো দিনের কলামে ট্যাপ করলে ওই দিনের হিসাব দেখা যাবে",morew:"আরও পুরোনো সপ্তাহ দেখুন",nosaleday:"এই দিন কোনো বিক্রি নেই",tabHome:"হোম",tabOrders:"অর্ডার",tabHistory:"হিস্টরি",tabMenu:"মেনু",subFood:"খাবার",subSettings:"সেটিং",statSales:"আজকের বিক্রি",statOrders:"আজকের অর্ডার",statLive:"চলমান অর্ডার",statTables:"চালু টেবিল",seeall:"সব দেখুন"},
+en:{cust:"Customer",own:"Owner",table:"Table",menu:"Menu",add:"Add",cart:"Cart",total:"Total",tk:"Tk",note:"Note (e.g. less spicy)",send:"Place order",empty:"Cart is empty",
+Received:"Order received",Preparing:"Cooking",Ready:"Food ready",Delivered:"Served",eta:"Estimated time",min:"min",cash:"Cash",card:"Card",
+payreq:"Payment request sent. Waiter is coming.",none:"No orders yet",paid:"Wants to pay",open:"Today",orders:"Orders",
+editmenu:"Edit menu",newitem:"Add new item",iname:"Item name",price:"Price",tables:"Tables & QR",qr:"QR",dl:"Download QR",addt:"Add new table",seats:"seats",
+closed:"This table is closed, orders are off",base:"Link address for QR",login:"Owner login",email:"Email",pw:"Password",logout:"Log out",sample:"Load sample menu & tables",Closed:"Closed",closeo:"Close order",wait:"Connecting...",soundon:"Turn on new-order sound",soundnote:"You will hear a beep and feel a vibration on each new order. Keep this page open.",soundready:"Sound is on. Keep this page open.",printall:"Print QR cards for all tables",prnt:"Print",shopname:"Restaurant name (printed on cards)",toomany:"You can order at most 8 different items at once. Remove some and try again.",stale:"The menu or prices changed. Refresh the page and order again.",soldout:"Sold out",avail:"Available",marksold:"Mark sold out",markavail:"Mark available",topsell:"Top selling",today2:"Today",alltime:"All time",pcs:"pcs",nosales:"No sales yet",daily:"Daily sales",thismonth:"This month",tapdetail:"Tap to see item breakdown",more:"Show older days",orderlist:"Orders of this day",delday:"Delete all of this day",delall:"Delete all history",confone:"Delete this order ({n} Tk)? This cannot be undone.",confday:"Delete {n} orders of this day? This cannot be undone.",confall:"Delete the history of all {n} orders? Active orders will be deleted too.",confall2:"Really sure? {n} orders will be deleted forever.",thisweek:"This week",tapbar:"Tap a day to see its details",morew:"Show older weeks",nosaleday:"No sales on this day",tabHome:"Home",tabOrders:"Orders",tabHistory:"History",tabMenu:"Menu",subFood:"Food",subSettings:"Settings",statSales:"Sales today",statOrders:"Orders today",statLive:"Active orders",statTables:"Open tables",seeall:"See all"},ar:{"cust": "العميل", "own": "المالك", "table": "طاولة", "menu": "القائمة", "add": "إضافة", "cart": "السلة", "total": "الإجمالي", "tk": "تاكا", "note": "ملاحظة (مثلاً: بدون حار)", "send": "إرسال الطلب", "empty": "السلة فارغة", "Received": "تم استلام الطلب", "Preparing": "قيد التحضير", "Ready": "الطعام جاهز", "Delivered": "تم التقديم", "eta": "الوقت المتوقع", "min": "دقيقة", "cash": "نقدًا", "card": "بطاقة", "payreq": "تم إرسال طلب الدفع. النادل في الطريق.", "none": "لا توجد طلبات بعد", "paid": "يريد الدفع", "open": "اليوم", "orders": "الطلبات", "editmenu": "تعديل القائمة", "newitem": "إضافة صنف جديد", "iname": "اسم الصنف", "price": "السعر", "tables": "الطاولات و QR", "qr": "QR", "dl": "تنزيل QR", "addt": "إضافة طاولة جديدة", "seats": "مقاعد", "closed": "هذه الطاولة مغلقة، الطلبات متوقفة", "base": "رابط QR", "login": "تسجيل دخول المالك", "email": "البريد الإلكتروني", "pw": "كلمة المرور", "logout": "تسجيل الخروج", "sample": "تحميل قائمة وطاولات تجريبية", "Closed": "مغلق", "closeo": "إنهاء الطلب", "wait": "جارٍ الاتصال...", "soundon": "تشغيل صوت الطلبات الجديدة", "soundnote": "ستسمع صوتًا وتشعر باهتزاز عند كل طلب جديد. أبقِ هذه الصفحة مفتوحة.", "soundready": "الصوت يعمل. أبقِ هذه الصفحة مفتوحة.", "printall": "طباعة بطاقات QR لكل الطاولات", "prnt": "طباعة", "shopname": "اسم المطعم (يُطبع على البطاقات)", "toomany": "يمكنك طلب 8 أصناف مختلفة كحد أقصى. احذف بعضها وحاول مجددًا.", "stale": "تغيّرت القائمة أو الأسعار. حدّث الصفحة واطلب مرة أخرى.", "soldout": "نفد", "avail": "متوفر", "marksold": "تحديد كنفد", "markavail": "تحديد كمتوفر", "topsell": "الأكثر مبيعًا", "today2": "اليوم", "alltime": "كل الأوقات", "pcs": "قطعة", "nosales": "لا مبيعات بعد", "daily": "المبيعات اليومية", "thismonth": "هذا الشهر", "tapdetail": "اضغط لعرض تفاصيل الأصناف", "more": "عرض أيام أقدم", "orderlist": "طلبات هذا اليوم", "delday": "حذف كل بيانات هذا اليوم", "delall": "حذف كل السجل", "confone": "حذف هذا الطلب ({n} تاكا)؟ لا يمكن التراجع.", "confday": "حذف {n} من طلبات هذا اليوم؟ لا يمكن التراجع.", "confall": "حذف سجل كل الطلبات ({n})؟ سيتم حذف الطلبات الجارية أيضًا.", "confall2": "هل أنت متأكد؟ سيتم حذف {n} من الطلبات نهائيًا.", "thisweek": "هذا الأسبوع", "tapbar": "اضغط على يوم لعرض تفاصيله", "morew": "عرض أسابيع أقدم", "nosaleday": "لا مبيعات في هذا اليوم", "tabHome": "الرئيسية", "tabOrders": "الطلبات", "tabHistory": "السجل", "tabMenu": "القائمة", "subFood": "الطعام", "subSettings": "الإعدادات", "statSales": "مبيعات اليوم", "statOrders": "طلبات اليوم", "statLive": "الطلبات الجارية", "statTables": "الطاولات المفتوحة", "seeall": "عرض الكل"},zh:{"cust": "顾客", "own": "店主", "table": "桌号", "menu": "菜单", "add": "添加", "cart": "购物车", "total": "合计", "tk": "塔卡", "note": "备注（例如：少辣）", "send": "提交订单", "empty": "购物车是空的", "Received": "已收到订单", "Preparing": "制作中", "Ready": "餐点已好", "Delivered": "已上菜", "eta": "预计时间", "min": "分钟", "cash": "现金", "card": "刷卡", "payreq": "已发送付款请求，服务员马上过来。", "none": "暂无订单", "paid": "要求结账", "open": "今日", "orders": "订单", "editmenu": "编辑菜单", "newitem": "添加新菜品", "iname": "菜品名称", "price": "价格", "tables": "桌台与二维码", "qr": "二维码", "dl": "下载二维码", "addt": "添加新桌台", "seats": "座位", "closed": "此桌已关闭，暂不接单", "base": "二维码链接地址", "login": "店主登录", "email": "邮箱", "pw": "密码", "logout": "退出登录", "sample": "载入示例菜单和桌台", "Closed": "已结束", "closeo": "结束订单", "wait": "连接中...", "soundon": "开启新订单提示音", "soundnote": "每有新订单会响铃并震动。请保持此页面打开。", "soundready": "提示音已开启。请保持此页面打开。", "printall": "打印所有桌台二维码卡片", "prnt": "打印", "shopname": "餐厅名称（印在卡片上）", "toomany": "一次最多点 8 种不同的菜品。请减少后重试。", "stale": "菜单或价格已更改。请刷新页面后重新下单。", "soldout": "已售罄", "avail": "有货", "marksold": "标记售罄", "markavail": "标记有货", "topsell": "热销榜", "today2": "今日", "alltime": "全部", "pcs": "份", "nosales": "暂无销售", "daily": "每日销售", "thismonth": "本月", "tapdetail": "点击查看菜品明细", "more": "查看更早的日期", "orderlist": "当天订单", "delday": "删除当天全部记录", "delall": "删除全部记录", "confone": "删除此订单（{n} 塔卡）？无法恢复。", "confday": "删除当天的 {n} 个订单？无法恢复。", "confall": "删除全部 {n} 个订单的记录？进行中的订单也会被删除。", "confall2": "确定吗？{n} 个订单将被永久删除。", "thisweek": "本周", "tapbar": "点击某一天查看详情", "morew": "查看更早的周", "nosaleday": "当天没有销售", "tabHome": "首页", "tabOrders": "订单", "tabHistory": "历史", "tabMenu": "菜单", "subFood": "菜品", "subSettings": "设置", "statSales": "今日销售额", "statOrders": "今日订单", "statLive": "进行中订单", "statTables": "营业桌台", "seeall": "查看全部"},hi:{"cust": "ग्राहक", "own": "मालिक", "table": "टेबल", "menu": "मेनू", "add": "जोड़ें", "cart": "कार्ट", "total": "कुल", "tk": "टका", "note": "नोट (जैसे: कम मिर्च)", "send": "ऑर्डर भेजें", "empty": "कार्ट खाली है", "Received": "ऑर्डर मिल गया", "Preparing": "बन रहा है", "Ready": "खाना तैयार", "Delivered": "परोसा गया", "eta": "अनुमानित समय", "min": "मिनट", "cash": "नकद", "card": "कार्ड", "payreq": "भुगतान का अनुरोध भेजा गया। वेटर आ रहा है।", "none": "अभी कोई ऑर्डर नहीं", "paid": "भुगतान करना चाहते हैं", "open": "आज", "orders": "ऑर्डर", "editmenu": "मेनू बदलें", "newitem": "नया आइटम जोड़ें", "iname": "आइटम का नाम", "price": "कीमत", "tables": "टेबल और QR", "qr": "QR", "dl": "QR डाउनलोड करें", "addt": "नया टेबल जोड़ें", "seats": "सीट", "closed": "यह टेबल अभी बंद है, ऑर्डर नहीं लिए जा रहे", "base": "QR के लिए लिंक का पता", "login": "मालिक लॉगिन", "email": "ईमेल", "pw": "पासवर्ड", "logout": "लॉग आउट", "sample": "नमूना मेनू और टेबल डालें", "Closed": "समाप्त", "closeo": "ऑर्डर समाप्त करें", "wait": "कनेक्ट हो रहा है...", "soundon": "नए ऑर्डर की आवाज़ चालू करें", "soundnote": "हर नए ऑर्डर पर आवाज़ आएगी और फ़ोन कांपेगा। यह पेज खुला रखें।", "soundready": "आवाज़ चालू है। यह पेज खुला रखें।", "printall": "सभी टेबल के QR कार्ड प्रिंट करें", "prnt": "प्रिंट", "shopname": "रेस्तरां का नाम (कार्ड पर छपेगा)", "toomany": "एक बार में अधिकतम 8 अलग-अलग आइटम ऑर्डर कर सकते हैं। कुछ हटाकर फिर कोशिश करें।", "stale": "मेनू या कीमतें बदल गई हैं। पेज रिफ्रेश करके फिर ऑर्डर दें।", "soldout": "खत्म", "avail": "उपलब्ध", "marksold": "खत्म करें", "markavail": "फिर चालू करें", "topsell": "सबसे ज़्यादा बिके", "today2": "आज", "alltime": "सभी समय", "pcs": "नग", "nosales": "अभी कोई बिक्री नहीं", "daily": "रोज़ की बिक्री", "thismonth": "इस महीने", "tapdetail": "आइटम का हिसाब देखने के लिए टैप करें", "more": "पुराने दिन देखें", "orderlist": "इस दिन के ऑर्डर", "delday": "इस दिन का सारा हिसाब मिटाएं", "delall": "सारा हिसाब मिटाएं", "confone": "यह ऑर्डर ({n} टका) मिटाएं? इसे वापस नहीं लाया जा सकता।", "confday": "इस दिन के {n} ऑर्डर मिटाएं? इसे वापस नहीं लाया जा सकता।", "confall": "सभी {n} ऑर्डर का हिसाब मिटाएं? चालू ऑर्डर भी मिट जाएंगे।", "confall2": "क्या आप पक्का हैं? {n} ऑर्डर हमेशा के लिए मिट जाएंगे।", "thisweek": "इस सप्ताह", "tapbar": "किसी दिन पर टैप करके उसका हिसाब देखें", "morew": "पुराने सप्ताह देखें", "nosaleday": "इस दिन कोई बिक्री नहीं", "tabHome": "होम", "tabOrders": "ऑर्डर", "tabHistory": "इतिहास", "tabMenu": "मेनू", "subFood": "खाना", "subSettings": "सेटिंग", "statSales": "आज की बिक्री", "statOrders": "आज के ऑर्डर", "statLive": "चालू ऑर्डर", "statTables": "खुले टेबल", "seeall": "सब देखें"},ja:{"cust": "お客様", "own": "オーナー", "table": "テーブル", "menu": "メニュー", "add": "追加", "cart": "カート", "total": "合計", "tk": "タカ", "note": "メモ（例：辛さ控えめ）", "send": "注文する", "empty": "カートは空です", "Received": "注文を受け付けました", "Preparing": "調理中", "Ready": "お料理ができました", "Delivered": "提供済み", "eta": "目安の時間", "min": "分", "cash": "現金", "card": "カード", "payreq": "お会計のリクエストを送りました。スタッフが伺います。", "none": "まだ注文はありません", "paid": "お会計希望", "open": "今日", "orders": "注文", "editmenu": "メニューを編集", "newitem": "新しい料理を追加", "iname": "料理名", "price": "価格", "tables": "テーブルとQR", "qr": "QR", "dl": "QRをダウンロード", "addt": "新しいテーブルを追加", "seats": "席", "closed": "このテーブルは閉鎖中のため注文できません", "base": "QRのリンク先", "login": "オーナーログイン", "email": "メールアドレス", "pw": "パスワード", "logout": "ログアウト", "sample": "サンプルのメニューとテーブルを読み込む", "Closed": "完了", "closeo": "注文を完了", "wait": "接続中...", "soundon": "新規注文の通知音をオンにする", "soundnote": "新しい注文のたびに音が鳴り、振動します。このページを開いたままにしてください。", "soundready": "通知音はオンです。このページを開いたままにしてください。", "printall": "全テーブルのQRカードを印刷", "prnt": "印刷", "shopname": "店名（カードに印刷されます）", "toomany": "一度に注文できるのは最大8種類です。減らしてもう一度お試しください。", "stale": "メニューまたは価格が変更されました。ページを更新してもう一度注文してください。", "soldout": "売り切れ", "avail": "あり", "marksold": "売り切れにする", "markavail": "販売再開", "topsell": "売れ筋", "today2": "今日", "alltime": "全期間", "pcs": "個", "nosales": "まだ売上はありません", "daily": "日別の売上", "thismonth": "今月", "tapdetail": "タップして料理別の内訳を表示", "more": "さらに前の日を表示", "orderlist": "この日の注文", "delday": "この日の記録をすべて削除", "delall": "すべての記録を削除", "confone": "この注文（{n}タカ）を削除しますか？元に戻せません。", "confday": "この日の注文{n}件を削除しますか？元に戻せません。", "confall": "全{n}件の注文記録を削除しますか？対応中の注文も削除されます。", "confall2": "本当によろしいですか？{n}件の注文が完全に削除されます。", "thisweek": "今週", "tapbar": "日をタップして詳細を表示", "morew": "さらに前の週を表示", "nosaleday": "この日の売上はありません", "tabHome": "ホーム", "tabOrders": "注文", "tabHistory": "履歴", "tabMenu": "メニュー", "subFood": "料理", "subSettings": "設定", "statSales": "今日の売上", "statOrders": "今日の注文", "statLive": "対応中の注文", "statTables": "営業中のテーブル", "seeall": "すべて表示"}};
+Object.assign(T.bn,{allcat:"সব",catph:"ক্যাটাগরি (যেমন: বিরিয়ানি)"});
+Object.assign(T.en,{allcat:"All",catph:"Category (e.g. Biryani)"});
+Object.assign(T.ar,{allcat:"الكل",catph:"التصنيف (مثل: برياني)"});
+Object.assign(T.zh,{allcat:"全部",catph:"分类（例如：印度香饭）"});
+Object.assign(T.hi,{allcat:"सभी",catph:"श्रेणी (जैसे: बिरयानी)"});
+Object.assign(T.ja,{allcat:"すべて",catph:"カテゴリ（例：ビリヤニ）"});
+Object.assign(T.bn,{save:"সেভ করুন",saved:"সেভ হয়েছে",shoplbl:"হোটেল / রেস্টুরেন্টের নাম",biolbl:"বায়ো (কাস্টমারদের জন্য ছোট পরিচিতি)",ownlink:"মালিকের পেজের গোপন লিংক",ownlinknote:"এই লিংকটা শুধু আপনার ফোনে বুকমার্ক করে রাখুন, কাস্টমারদের দেবেন না।"});
+Object.assign(T.en,{save:"Save",saved:"Saved",shoplbl:"Hotel / restaurant name",biolbl:"Bio (short intro shown to customers)",ownlink:"Secret owner page link",ownlinknote:"Bookmark this link on your phone only. Do not share it with customers."});
+Object.assign(T.ar,{save:"حفظ",saved:"تم الحفظ",shoplbl:"اسم الفندق / المطعم",biolbl:"نبذة (تعريف قصير يظهر للعملاء)",ownlink:"الرابط السري لصفحة المالك",ownlinknote:"احفظ هذا الرابط في هاتفك فقط ولا تشاركه مع العملاء."});
+Object.assign(T.zh,{save:"保存",saved:"已保存",shoplbl:"酒店 / 餐厅名称",biolbl:"简介（向顾客展示的简短介绍）",ownlink:"店主页面的私密链接",ownlinknote:"请只在您的手机上收藏此链接，不要分享给顾客。"});
+Object.assign(T.hi,{save:"सेव करें",saved:"सेव हो गया",shoplbl:"होटल / रेस्तरां का नाम",biolbl:"बायो (ग्राहकों को दिखने वाला छोटा परिचय)",ownlink:"मालिक पेज का गुप्त लिंक",ownlinknote:"इस लिंक को सिर्फ अपने फ़ोन में बुकमार्क करें, ग्राहकों को न दें।"});
+Object.assign(T.ja,{save:"保存",saved:"保存しました",shoplbl:"ホテル／レストラン名",biolbl:"自己紹介（お客様に表示される短い紹介文）",ownlink:"オーナーページの非公開リンク",ownlinknote:"このリンクはご自身のスマホにだけブックマークし、お客様には共有しないでください。"});
+Object.assign(T.bn,{authLogin:"লগইন",authRegister:"নিবন্ধন",regBtn:"অ্যাকাউন্ট খুলুন",pwHint:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",forgot:"পাসওয়ার্ড ভুলে গেছেন?",resetSent:"পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে (স্প্যামও দেখুন)।",verifyTitle:"ইমেইল যাচাই করুন",verifyText:"নিচের ইমেইলে একটা যাচাইয়ের লিংক পাঠানো হয়েছে। লিংকটা চাপুন (না পেলে স্প্যাম ফোল্ডার দেখুন), তারপর নিচের বাটন চাপুন।",iverified:"আমি যাচাই করেছি, চালিয়ে যান",resend:"আবার ইমেইল পাঠান",sentAgain:"যাচাইয়ের ইমেইল আবার পাঠানো হয়েছে।",notYet:"এখনো যাচাই হয়নি। ইমেইলের লিংক চেপে আবার চেষ্টা করুন।",shopNotFound:"এই দোকান পাওয়া যায়নি। QR আবার স্ক্যান করুন।",migrate:"পুরোনো মেনু ও টেবিল কপি করুন",migrated:"কপি হয়ে গেছে",eExists:"এই ইমেইলে আগে অ্যাকাউন্ট খোলা আছে। লগইন করুন।",eWeak:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",eBad:"ইমেইল ঠিক নয়।",eCreds:"ইমেইল বা পাসওয়ার্ড ভুল।",eMany:"অনেকবার চেষ্টা করা হয়েছে। একটু পরে আবার চেষ্টা করুন।",eOther:"কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",eName:"দোকানের নাম লিখুন।"});
+Object.assign(T.en,{authLogin:"Log in",authRegister:"Register",regBtn:"Create account",pwHint:"Password (at least 6 characters)",forgot:"Forgot password?",resetSent:"A password reset link was sent to your email (check spam too).",verifyTitle:"Verify your email",verifyText:"A verification link was sent to the email below. Tap the link (check spam if you do not see it), then press the button below.",iverified:"I verified, continue",resend:"Resend email",sentAgain:"Verification email sent again.",notYet:"Not verified yet. Tap the link in your email and try again.",shopNotFound:"This shop was not found. Please scan the QR again.",migrate:"Copy old menu and tables",migrated:"Copied",eExists:"An account with this email already exists. Please log in.",eWeak:"Password must be at least 6 characters.",eBad:"The email is not valid.",eCreds:"Wrong email or password.",eMany:"Too many attempts. Please try again later.",eOther:"Something went wrong. Please try again.",eName:"Please enter the shop name."});
+Object.assign(T.bn,{authTag:"রেস্টুরেন্টের QR মেনু ও অর্ডার, সহজে",themeTitle:"থিম ও পটভূমি",tmodeL:"রঙের ধরন",tmLight:"আলো",tmDark:"ডার্ক",tmAuto:"অটো",tbgL:"পটভূমির ছবি",tUpload:"নিজের ছবি বসান",tBrightL:"ছবির উজ্জ্বলতা",tHint:"এই থিম কাস্টমারের পেজেও একই দেখাবে।",pr_none:"ছবি নয়",pr_royal:"রাজকীয়",pr_sunset:"সন্ধ্যা",pr_leaf:"সবুজ পাতা",pr_wood:"কাঠ",pr_stars:"রাতের তারা",pr_warm:"উষ্ণ আলো",pr_custom:"আমার ছবি",eyeShow:"পাসওয়ার্ড দেখুন",eyeHide:"পাসওয়ার্ড লুকান",tTooBig:"ছবিটা অনেক বড়। আরেকটা ছোট ছবি বেছে নিন।"});
+Object.assign(T.en,{authTag:"QR menu and orders for your restaurant, made easy",themeTitle:"Theme and background",tmodeL:"Color mode",tmLight:"Light",tmDark:"Dark",tmAuto:"Auto",tbgL:"Background image",tUpload:"Use my own photo",tBrightL:"Image brightness",tHint:"This theme also shows on the customer page.",pr_none:"No image",pr_royal:"Royal",pr_sunset:"Sunset",pr_leaf:"Green leaves",pr_wood:"Wood",pr_stars:"Starry night",pr_warm:"Warm glow",pr_custom:"My photo",eyeShow:"Show password",eyeHide:"Hide password",tTooBig:"The image is too large. Please choose a smaller one."});
+Object.assign(T.bn,{myorders:"আপনার অর্ডার",review:"অর্ডার দিন"});
+Object.assign(T.en,{myorders:"Your orders",review:"Order"});
+Object.assign(T.ar,{myorders:"طلباتك",review:"اطلب"});
+Object.assign(T.zh,{myorders:"您的订单",review:"下单"});
+Object.assign(T.hi,{myorders:"आपके ऑर्डर",review:"ऑर्डर करें"});
+Object.assign(T.ja,{myorders:"ご注文",review:"注文する"});
+Object.assign(T.bn,{scanTable:"আপনার টেবিলের QR কোড স্ক্যান করুন, তাহলেই মেনু দেখে অর্ডার করা যাবে।",noTable:"এই টেবিল পাওয়া যায়নি। আপনার টেবিলের QR আবার স্ক্যান করুন।",tAccentL:"মূল রঙ",pr_ocean:"সমুদ্র",pr_rose:"গোলাপি",pr_mint:"পুদিনা",pr_coffee:"কফি",pr_neon:"নিয়ন",pr_marble:"মার্বেল",pr_gold:"সোনালি",pr_aurora:"মেরুজ্যোতি"});
+Object.assign(T.en,{scanTable:"Please scan the QR code on your table to see the menu and order.",noTable:"This table was not found. Please scan the QR on your table again.",tAccentL:"Main color",pr_ocean:"Ocean",pr_rose:"Rose",pr_mint:"Mint",pr_coffee:"Coffee",pr_neon:"Neon",pr_marble:"Marble",pr_gold:"Gold",pr_aurora:"Aurora"});
+Object.assign(T.ar,{scanTable:"يرجى مسح رمز QR الموجود على طاولتك لعرض القائمة والطلب.",noTable:"لم يتم العثور على هذه الطاولة. يرجى مسح رمز QR على طاولتك مرة أخرى."});
+Object.assign(T.zh,{scanTable:"请扫描桌上的二维码查看菜单并点餐。",noTable:"找不到此桌台，请重新扫描桌上的二维码。"});
+Object.assign(T.hi,{scanTable:"मेनू देखने और ऑर्डर करने के लिए अपनी टेबल का QR कोड स्कैन करें।",noTable:"यह टेबल नहीं मिली। कृपया अपनी टेबल का QR फिर से स्कैन करें।"});
+Object.assign(T.ja,{scanTable:"テーブルのQRコードをスキャンして、メニューを見て注文してください。",noTable:"このテーブルが見つかりません。テーブルのQRコードをもう一度スキャンしてください。"});
+Object.assign(T.bn,{tBrightL:"ওয়ালপেপারের উজ্জ্বলতা",tUiBrightL:"অ্যাপের লেখা ও বক্সের উজ্জ্বলতা"});
+Object.assign(T.en,{tBrightL:"Wallpaper brightness",tUiBrightL:"App text and boxes brightness"});
+const LOC={bn:"bn-BD",en:"en-GB",ar:"ar",zh:"zh-CN",hi:"hi-IN",ja:"ja-JP"};
+const SAMPLE=[{id:"m1",n:{bn:"চিকেন বিরিয়ানি",en:"Chicken Biryani"},p:220,e:"🍛"},{id:"m2",n:{bn:"বিফ খিচুড়ি",en:"Beef Khichuri"},p:180,e:"🍲"},{id:"m3",n:{bn:"ফ্রাইড চিকেন",en:"Fried Chicken"},p:150,e:"🍗"},{id:"m4",n:{bn:"কোল্ড ড্রিংকস",en:"Cold Drinks"},p:50,e:"🥤"}];
+const FLOW=["Received","Preparing","Ready","Delivered"];
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let lang=(()=>{try{const v=localStorage.getItem("lang");return v&&T[v]?v:"bn"}catch(e){return "bn"}})(),mode=(new URLSearchParams(location.search).get("s")?"cust":"own"),cart={},user=null,MENU=[],TABLES=[],orders=[],unsubs=[],lastErr="",qrOpen="",newImg="",loginErr="";
+let myTable=(location.hash.match(/^#table(\d+)$/)||[])[1]||"1";
+let baseUrl=location.origin+location.pathname;
+const $=s=>document.querySelector(s),t=k=>(T[lang]&&T[lang][k]!==undefined?T[lang][k]:T.en[k]);
+const nm=n=>(n&&(n[lang]||n.en||n.bn))||"";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isOwner=()=>!!user&&!user.isAnonymous&&user.emailVerified;
+// দোকানের পরিচয়: কাস্টমারের লিংকে ?s=দোকানের-আইডি থাকে, মালিকের ক্ষেত্রে তার নিজের আইডি
+const custShop=(new URLSearchParams(location.search).get("s")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+const sid=()=>custShop||(user&&!user.isAnonymous?user.uid:"");
+const shopDoc=(c,id)=>doc(db,"shops",sid(),c,id);
+const shopCol=c=>collection(db,"shops",sid(),c);
+const ownerHere=()=>isOwner()&&(!custShop||custShop===user.uid);
+let tablesLoaded=false,cartOpen=false,noteText="",showPw=false,pendingName="",shopLoaded=false,shopExists=false,authTab="login",authNote="",migrated=false;
+const total=o=>o.items.reduce((s,i)=>s+i.p*i.q,0);
+const err=e=>{lastErr=e&&e.message?e.message:String(e);console.error(e);render()};
+const safeImg=s=>typeof s==="string"&&s.startsWith("data:image/jpeg;base64,")&&s.length<200000&&/^[A-Za-z0-9+\/=:;,]+$/.test(s);
+const pic=(m,sz=56)=>safeImg(m.img)?`<img src="${m.img}" alt="" style="width:${sz?sz+"px":"100%"};height:${sz?sz+"px":"100%"};object-fit:cover;vertical-align:middle">`:esc(m.e||"🍽️");
+const isClosed=()=>{const x=TABLES.find(y=>y.id===myTable);return !!x&&!x.on};
+const tLink=id=>baseUrl+"?s="+sid()+"#table"+id;
+
+// ---------- লগইন ও লাইভ ডেটা ----------
+onAuthStateChanged(auth,u=>{
+  user=u;
+  if(!u){if(custShop){signInAnonymously(auth).catch(err)}else{resub();render()}return}
+  if(!u.isAnonymous)ensureShop(u);
+  resub();render();
+});
+// ---------- থিম (আলো/ডার্ক ও পটভূমির ছবি) ----------
+const svgUrl=x=>"url(data:image/svg+xml,"+encodeURIComponent(x).replace(/[()']/g,c=>"%"+c.charCodeAt(0).toString(16))+")";
+const PRESETS={
+  royal:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><path d='M32 6L58 32L32 58L6 32Z' fill='none' stroke='#F7D774' stroke-opacity='.4' stroke-width='1.5'/><circle cx='32' cy='32' r='2.5' fill='#F7D774' fill-opacity='.55'/></svg>")+",linear-gradient(135deg,#3B1A8F,#16093D)",size:"64px 64px,cover"},
+  sunset:{bg:()=>"linear-gradient(180deg,#2B1055 0%,#7B2D8E 38%,#F26B5B 72%,#FFC15E 100%)",size:"cover"},
+  leaf:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><ellipse cx='20' cy='20' rx='14' ry='6' transform='rotate(-35 20 20)' fill='#9BE3B4' fill-opacity='.2'/><ellipse cx='58' cy='56' rx='14' ry='6' transform='rotate(35 58 56)' fill='#9BE3B4' fill-opacity='.2'/></svg>")+",linear-gradient(160deg,#0F5132,#1E8A57)",size:"80px 80px,cover"},
+  wood:{bg:()=>"linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#6B4226 0px,#6B4226 16px,#5A3519 16px,#5A3519 18px,#7A4B2A 18px,#7A4B2A 34px,#5A3519 34px,#5A3519 36px)",size:"cover,auto"},
+  stars:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><circle cx='20' cy='30' r='1.4' fill='#fff' fill-opacity='.9'/><circle cx='90' cy='18' r='1' fill='#fff' fill-opacity='.7'/><circle cx='120' cy='80' r='1.6' fill='#fff' fill-opacity='.9'/><circle cx='55' cy='95' r='1' fill='#fff' fill-opacity='.7'/><circle cx='30' cy='125' r='1.3' fill='#fff' fill-opacity='.8'/><circle cx='100' cy='125' r='1' fill='#fff' fill-opacity='.6'/></svg>")+",linear-gradient(180deg,#0B1030,#1B1B52)",size:"140px 140px,cover"},
+  warm:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><circle cx='12' cy='12' r='5' fill='#fff' fill-opacity='.22'/><circle cx='36' cy='36' r='5' fill='#fff' fill-opacity='.22'/></svg>")+",linear-gradient(135deg,#FFB703,#E85D04)",size:"48px 48px,cover"}
+  ,ocean:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><path d='M0 20Q15 5 30 20T60 20T90 20T120 20' fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='2'/></svg>")+",linear-gradient(180deg,#0B3C7A,#1B8FD1 60%,#7FD6F5)",size:"120px 40px,cover"},
+  rose:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><circle cx='14' cy='14' r='4' fill='#fff' fill-opacity='.35'/><circle cx='42' cy='40' r='6' fill='#fff' fill-opacity='.25'/></svg>")+",linear-gradient(135deg,#FFD1E3,#FF8FB8 60%,#E0549A)",size:"56px 56px,cover"},
+  mint:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><circle cx='15' cy='15' r='7' fill='none' stroke='#2EAD84' stroke-opacity='.3' stroke-width='2'/><circle cx='45' cy='42' r='5' fill='#2EAD84' fill-opacity='.18'/></svg>")+",linear-gradient(160deg,#E3FAF0,#8FE0C0)",size:"60px 60px,cover"},
+  coffee:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><ellipse cx='20' cy='20' rx='9' ry='5' transform='rotate(-30 20 20)' fill='#1B0F08' fill-opacity='.35'/><ellipse cx='52' cy='50' rx='9' ry='5' transform='rotate(30 52 50)' fill='#1B0F08' fill-opacity='.35'/></svg>")+",linear-gradient(160deg,#3B2416,#6F4528)",size:"70px 70px,cover"},
+  neon:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M40 0H0V40' fill='none' stroke='#22D3EE' stroke-opacity='.35'/></svg>")+",radial-gradient(circle at 85% 8%,rgba(236,72,153,.5),transparent 50%),linear-gradient(135deg,#0A0420,#1E0B4A)",size:"40px 40px,cover,cover"},
+  marble:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><path d='M0 60C60 40 90 100 150 80S210 90 220 60' fill='none' stroke='#8A8AA0' stroke-opacity='.3' stroke-width='1.5'/><path d='M0 160C50 140 100 190 160 170S210 150 220 170' fill='none' stroke='#8A8AA0' stroke-opacity='.25' stroke-width='1'/></svg>")+",linear-gradient(135deg,#F4F4F6,#E3E3EA 50%,#F8F8FA)",size:"220px 220px,cover"},
+  gold:{bg:()=>svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><path d='M32 6L58 32L32 58L6 32Z' fill='none' stroke='#5B3B00' stroke-opacity='.35' stroke-width='1.5'/></svg>")+",linear-gradient(135deg,#6B4A0A,#C99A1E 45%,#F7DE86 70%,#B8860B)",size:"64px 64px,cover"},
+  aurora:{bg:()=>"radial-gradient(circle at 20% 20%,#34D399,transparent 45%),radial-gradient(circle at 80% 30%,#818CF8,transparent 50%),linear-gradient(180deg,#0B1030,#1B1B52)",size:"cover,cover,cover"}
+};
+const ACCENTS={
+  purple:{pri:"#4A1FA8",priD:"#B79BFF",sw:"#5B2FD0",ea:"#6B3DE0",eb:"#8E63F2",ec:"#3F1A9A",shine:"linear-gradient(180deg,#6B3DE0 0%,#4A1FA8 55%,#33127F 100%)",h1g:"linear-gradient(180deg,#7B49EA,#2A0F66)"},
+  emerald:{pri:"#0B6B4A",priD:"#6EE3B4",sw:"#0F8A60",ea:"#0F8A60",eb:"#2BBF8A",ec:"#064A33",shine:"linear-gradient(180deg,#1FAE7A 0%,#0B7A55 55%,#075238 100%)",h1g:"linear-gradient(180deg,#2BBF8A,#06402C)"},
+  ruby:{pri:"#B0122B",priD:"#FF8FA3",sw:"#C8213B",ea:"#C8213B",eb:"#E8506A",ec:"#7E0A1F",shine:"linear-gradient(180deg,#E23A55 0%,#B0122B 55%,#7E0A1F 100%)",h1g:"linear-gradient(180deg,#E8506A,#6B0A1A)"},
+  ocean:{pri:"#0B5CAD",priD:"#8EC5FF",sw:"#1473CF",ea:"#1473CF",eb:"#3C9AF0",ec:"#08407A",shine:"linear-gradient(180deg,#2F8BE6 0%,#0B5CAD 55%,#08407A 100%)",h1g:"linear-gradient(180deg,#3C9AF0,#06305C)"},
+  amber:{pri:"#C2570C",priD:"#FFB877",sw:"#E0701C",ea:"#E0701C",eb:"#F59E3B",ec:"#8C3E07",shine:"linear-gradient(180deg,#F58A2B 0%,#C2570C 55%,#8C3E07 100%)",h1g:"linear-gradient(180deg,#F59E3B,#7A3305)"},
+  rose:{pri:"#B0306F",priD:"#FF9CC8",sw:"#D0458A",ea:"#D0458A",eb:"#E56AA7",ec:"#7E1E4D",shine:"linear-gradient(180deg,#E0549A 0%,#B0306F 55%,#7E1E4D 100%)",h1g:"linear-gradient(180deg,#E56AA7,#6B1740)"}
+};
+const DEF_THEME={mode:"dark",preset:"none",img:"",bright:100,accent:"purple",ui:100};
+const edgeOf=A=>`linear-gradient(135deg,${A.ea} 0%,${A.eb} 20%,#FFF3B0 36%,#F7D774 46%,#C9921A 58%,${A.ea} 76%,${A.ec} 100%)`;
+let THEME={...DEF_THEME};
+const safeBig=x=>typeof x==="string"&&x.startsWith("data:image/jpeg;base64,")&&x.length<760000&&/^[A-Za-z0-9+\/=:;,]+$/.test(x);
+const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function applyTheme(){
+  const em="dark"; // Neon design is intentionally locked to dark mode
+  document.documentElement.dataset.theme=em==="dark"?"dark":"light";
+  const A=ACCENTS[THEME.accent]||ACCENTS.purple,rs=document.documentElement.style;
+  rs.setProperty("--edge",edgeOf(A));
+  rs.setProperty("--uif",Math.round(THEME.ui)===100?"none":"brightness("+(Math.min(130,Math.max(50,+THEME.ui||100))/100)+")");
+  if(em==="dark"&&THEME.accent==="purple")rs.removeProperty("--shine");else rs.setProperty("--shine",A.shine);
+  if(em==="dark"){rs.setProperty("--pri",A.priD);rs.removeProperty("--price");rs.removeProperty("--h1g")}
+  else{rs.setProperty("--pri",A.pri);rs.setProperty("--price",A.pri);rs.setProperty("--h1g",A.h1g)}
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=em==="dark"?"#150B2E":"#F4EFFB";
+  const el=$("#bgimg");let bg="",size="auto",rep="repeat";
+  if(THEME.preset==="custom"&&safeBig(THEME.img)){bg="url("+THEME.img+")";size="cover";rep="no-repeat"}
+  else if(PRESETS[THEME.preset]){bg=PRESETS[THEME.preset].bg();size=PRESETS[THEME.preset].size}
+  el.style.backgroundImage=bg;el.style.backgroundSize=size;el.style.backgroundRepeat=rep;el.style.backgroundPosition="center";
+  el.style.filter="brightness("+(Math.min(130,Math.max(30,+THEME.bright||100))/100)+")";
+  el.style.display=bg?"block":"none";
+  document.body.classList.toggle("hasimg",!!bg);
+}
+async function saveTheme(){
+  applyTheme();render();
+  if(!ownerHere())return;
+  try{await setDoc(shopDoc("settings","theme"),{mode:THEME.mode,preset:THEME.preset,img:THEME.img||"",bright:Math.round(THEME.bright),...(THEME.accent&&THEME.accent!=="purple"?{accent:THEME.accent}:{}),...(Math.round(THEME.ui)!==100?{ui:Math.round(THEME.ui)}:{})})}catch(e){err(e)}
+}
+function shrinkTo(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+async function pickThemeImage(f){
+  try{
+    let u=await shrinkTo(f,1000,.72);
+    if(u.length>740000)u=await shrinkTo(f,760,.6);
+    if(u.length>740000){lastErr=t("tTooBig");render();return}
+    THEME.img=u;THEME.preset="custom";saveTheme();
+  }catch(e){err(e)}
+}
+function themeCard(){
+  const modes=[["light",t("tmLight")],["dark",t("tmDark")],["auto",t("tmAuto")]];
+  const tiles=["none","royal","sunset","leaf","wood","stars","warm","ocean","rose","mint","coffee","neon","marble","gold","aurora"].map(k=>{
+    const st=k==="none"?"background:var(--card)":"background-image:"+PRESETS[k].bg()+";background-size:"+PRESETS[k].size;
+    return `<button class="tile ${k==="none"?"none":""} ${THEME.preset===k?"sel":""}" data-tp="${k}" style="${st}"><span>${t("pr_"+k)}</span></button>`;
+  }).join("");
+  const mine=safeBig(THEME.img)?`<button class="tile ${THEME.preset==="custom"?"sel":""}" data-tp="custom" style="background-image:url(${THEME.img});background-size:cover"><span>${t("pr_custom")}</span></button>`:"";
+  return `<h2>${t("themeTitle")}</h2><div class="card"><div class="mut">${t("tmodeL")}</div><div class="seg" style="margin:6px 0 14px">`+modes.map(([k,l])=>`<button data-tm="${k}" class="${THEME.mode===k?"on":""}">${l}</button>`).join("")+`</div><div class="mut" style="margin-bottom:6px">${t("tAccentL")}</div><div class="swatches">${Object.keys(ACCENTS).map(k=>`<button class="sw ${THEME.accent===k?"sel":""}" data-ta="${k}" style="background:${ACCENTS[k].sw}" aria-label="${k}"></button>`).join("")}</div><div class="mut" style="margin:14px 0 6px">${t("tbgL")}</div><div class="themes">${tiles}${mine}</div><div style="margin-top:10px"><label class="btn">${t("tUpload")}<input type="file" accept="image/*" id="themefile" hidden></label></div><div class="mut" style="margin-top:14px">${t("tBrightL")}: <b id="bv">${Math.round(THEME.bright)}%</b></div><input type="range" id="bright" min="30" max="130" step="5" value="${Math.round(THEME.bright)}"><div class="mut" style="margin-top:14px">${t("tUiBrightL")}: <b id="uv">${Math.round(THEME.ui)}%</b></div><input type="range" id="uib" min="50" max="130" step="5" value="${Math.round(THEME.ui)}"><div class="mut" style="margin-top:6px">${t("tHint")}</div></div>`;
+}
+const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+const pwField=(id,ph)=>`<div class="pw"><input id="${id}" type="${showPw?"text":"password"}" placeholder="${ph}"><button type="button" class="eye" data-eye="1" aria-label="${showPw?t("eyeHide"):t("eyeShow")}">${showPw?EYEOFF:EYE}</button></div>`;
+const newTopic=()=>"ss-"+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,"0")).join("");
+async function ensureShop(u){
+  try{
+    const r=await getDoc(doc(db,"shops",u.uid));
+    if(!r.exists())await setDoc(doc(db,"shops",u.uid),{name:pendingName||"",bio:"",ntfy:(u.email===LEGACY_EMAIL?LEGACY_NTFY:newTopic()),createdAt:Date.now()});
+  }catch(e){console.error(e)}
+}
+function resub(){
+  unsubs.forEach(f=>f());unsubs=[];seen=null;
+  MENU=[];TABLES=[];orders=[];SHOP={name:"",bio:"",ntfy:""};shopLoaded=false;shopExists=false;tablesLoaded=false;
+  THEME={...DEF_THEME};applyTheme();
+  if(!sid())return;
+  unsubs.push(onSnapshot(shopCol("menu"),s=>{MENU=s.docs.map(d=>d.data()).sort((a,b)=>(a.o||0)-(b.o||0));render()},err));
+  unsubs.push(onSnapshot(shopCol("tables"),s=>{TABLES=s.docs.map(d=>d.data()).sort((a,b)=>+a.id-+b.id);tablesLoaded=true;render()},err));
+  unsubs.push(onSnapshot(doc(db,"shops",sid()),s=>{shopLoaded=true;shopExists=s.exists();SHOP=s.exists()?{name:"",bio:"",ntfy:"",...s.data()}:{name:"",bio:"",ntfy:""};render()},()=>{}));
+  unsubs.push(onSnapshot(shopDoc("settings","theme"),s=>{
+    const d=s.exists()?s.data():{};
+    THEME={mode:"dark",preset:typeof d.preset==="string"?d.preset:"none",img:safeBig(d.img)?d.img:"",bright:Number.isFinite(+d.bright)?+d.bright:100,accent:ACCENTS[d.accent]?d.accent:"purple",ui:Number.isFinite(+d.ui)?Math.min(130,Math.max(50,+d.ui)):100};
+    applyTheme();render();
+  },()=>{}));
+  if(!user||(!user.isAnonymous&&!isOwner()))return;
+  const q=ownerHere()?query(shopCol("orders"),orderBy("at","desc")):query(shopCol("orders"),where("uid","==",user.uid));
+  unsubs.push(onSnapshot(q,s=>{
+    orders=s.docs.map(d=>d.data());
+    if(ownerHere()){
+      if(seen&&soundOn&&orders.some(o=>!seen.has(o.id)&&o.status==="Received"))beep();
+      seen=new Set(orders.map(o=>o.id));
+      const n=orders.filter(o=>o.status==="Received").length;
+      document.title=(n?"("+n+") ":"")+"Smart Serve";
+    }
+    render();
+  },err));
+}
+const setO=(o,patch)=>updateDoc(shopDoc("orders",o.id),patch).catch(err);
+
+// ---------- কাস্টমার ----------
+const cartItems=()=>MENU.filter(m=>cart[m.id]&&m.a!==false).map(m=>({id:m.id,n:m.n,p:m.p,q:cart[m.id]}));
+async function place(){
+  if(document.activeElement)document.activeElement.blur();
+  const items=cartItems();if(!items.length||isClosed()||!user||!tableOk())return;
+  lastErr="";
+  if(items.length>8){lastErr=t("toomany");render();return}
+  const id="o"+Date.now()+Math.random().toString(36).slice(2,6);
+  const o={id,uid:user.uid,table:myTable,items,note:(noteText||"").trim().slice(0,120),status:"Received",eta:15,payReq:"",at:Date.now()};
+  cart={};cartOpen=false;const savedNote=noteText;noteText="";render();
+  try{await setDoc(shopDoc("orders",id),o);notifyOwner(o)}
+  catch(e){cart=Object.fromEntries(items.map(i=>[i.id,i.q]));noteText=savedNote;if(e&&e.code==="permission-denied"){lastErr=t("stale");render()}else err(e)}
+}
+const tableOk=()=>ownerHere()||(/^#table\d+$/.test(location.hash)&&TABLES.some(x=>x.id===myTable));
+function tableBadge(){
+  const ids=TABLES.map(x=>x.id);if(!ids.includes(myTable))ids.push(myTable);
+  const num=ownerHere()?`<select id="tsel" class="tbsel">${ids.map(n=>`<option ${n===myTable?"selected":""}>${esc(n)}</option>`).join("")}</select>`:`<span class="tb-n">${esc(myTable)}</span>`;
+  return `<div class="tbrow"><div class="tbwrap"><div class="tbf"><div class="tbi"><span class="tb-l">${t("table")}</span>${num}</div></div></div></div>`;
+}
+function trackHtml(mine){
+  let h=mine.length?`<h2>${t("myorders")}</h2>`:"";
+  mine.forEach(o=>{const k=FLOW.indexOf(o.status);
+    h+=`<div class="card"><div class="row"><b class="oid">#${esc(o.id.slice(-4))}</b><span class="tag">${t(o.status)}</span></div>`+
+    FLOW.slice(0,3).map((s,j)=>`<div class="${j<=k?"done":"mut"}">${j<=k?"✅":"⬜"} ${t(s)}</div>`).join("")+
+    (k<2?`<div>⏱️ ${t("eta")}: <b>${+o.eta||0} ${t("min")}</b></div>`:"")+
+    `<div class="mut">${o.items.map(i=>esc(nm(i.n))+" × "+i.q).join(", ")} — ${total(o)} ${t("tk")}</div>`+
+    (o.payReq?`<div class="done">${t("payreq")} (${esc(o.payReq)})</div>`:`<div style="margin-top:6px">${["cash","bKash","Nagad","card"].map(p=>`<button data-pay="${esc(o.id)}:${p}">${p==="cash"||p==="card"?t(p):p}</button>`).join(" ")}</div>`)+`</div>`});
+  return h;
+}
+function custView(){
+  if(shopLoaded&&!shopExists)return `<div class="card">${t("shopNotFound")}</div>`;
+  if(!ownerHere()){
+    if(!/^#table\d+$/.test(location.hash))return `<div class="card">${t("scanTable")}</div>`;
+    if(tablesLoaded&&!TABLES.some(x=>x.id===myTable))return `<div class="card">${t("noTable")}</div>`;
+  }
+  const mine=orders.filter(o=>o.table===myTable&&o.status!=="Closed").sort((a,b)=>b.at-a.at);
+  let h=tableBadge();
+  if(isClosed())h+=`<div class="card">⛔ ${t("closed")}</div>`;
+  h+=trackHtml(mine);
+  const cats=[...new Set(MENU.map(m=>m.c).filter(Boolean))];
+  if(catFilter!=="all"&&!cats.includes(catFilter))catFilter="all";
+  h+=`<h2>${t("menu")}</h2>`;
+  if(cats.length)h+=`<div class="chips"><button data-cat="all" class="${catFilter==="all"?"on":""}">${t("allcat")}</button>`+cats.map(c=>`<button data-cat="${esc(c)}" class="${catFilter===c?"on":""}">${esc(c)}</button>`).join("")+`</div>`;
+  h+=`<div class="menugrid">`+MENU.filter(m=>catFilter==="all"||m.c===catFilter).map(m=>`<div class="item${m.a===false?" sold":""}"><div class="pic">${pic(m,0)}</div><div class="info"><div class="nm">${esc(nm(m.n))}</div>${m.c?`<span class="ctag">${esc(m.c)}</span>`:""}<div class="price">${m.p} ${t("tk")}</div></div><div class="side">${m.a===false?`<span class="soldtag">${t("soldout")}</span>`:`<span class="av">${t("avail")}</span><div class="qty"><button class="rnd" data-d="${esc(m.id)}:-1">−</button><b>${cart[m.id]||0}</b><button class="rnd pl" data-d="${esc(m.id)}:1">+</button></div>`}</div></div>`).join("")+`</div>`;
+  const items=cartItems(),sum=items.reduce((n,i)=>n+i.p*i.q,0),cnt=items.reduce((n,i)=>n+i.q,0);
+  if(!items.length)cartOpen=false;
+  if(items.length){
+    h+=`<div style="height:${cartOpen?Math.min(300,170+items.length*46):96}px"></div>`;
+    h+=`<div class="cartbar">`+
+      (cartOpen?`<div class="cartdetail">`+items.map(i=>`<div class="row crow"><span class="nm2">${esc(nm(i.n))}</span><span class="qty"><button class="rnd" data-d="${esc(i.id)}:-1">−</button><b>${i.q}</b><button class="rnd pl" data-d="${esc(i.id)}:1">+</button></span><b class="cp">${i.p*i.q}</b></div>`).join("")+`<textarea id="note" rows="2" maxlength="120" placeholder="${t("note")}">${esc(noteText)}</textarea>`+(lastErr?`<div class="err">${esc(lastErr)}</div>`:"")+`</div>`:"")+
+      `<div class="row cartsum"><button class="sumbtn" data-cart="1"><span class="cnt">${cnt}</span><span>${t("cart")} ${cartOpen?"▾":"▴"}</span><b class="tot">${sum} ${t("tk")}</b></button>`+(cartOpen?`<button class="p" id="send">${t("send")}</button>`:`<button class="p" data-cart="1">${t("review")}</button>`)+`</div></div>`;
+  }
+  return h;
+}
+
+// ---------- মালিক ----------
+function authView(){
+  const reg=authTab==="register";
+  return `<div class="authwrap"><span class="tagline">${t("authTag")}</span><div class="card"><div class="seg"><button data-atab="login" class="${reg?"":"on"}">${t("authLogin")}</button><button data-atab="register" class="${reg?"on":""}">${t("authRegister")}</button></div>`+
+    (reg?`<input id="rs" maxlength="40" placeholder="${t("shoplbl")}" style="margin-bottom:8px"><input id="re" type="email" placeholder="${t("email")}" style="margin-bottom:8px">${pwField("rp",t("pwHint"))}<button class="p" id="register" style="width:100%;margin-top:4px">${t("regBtn")}</button>`
+    :`<input id="le" type="email" placeholder="${t("email")}" style="margin-bottom:8px">${pwField("lp",t("pw"))}<button class="p" id="login" style="width:100%;margin-top:4px">${t("authLogin")}</button><div style="margin-top:10px"><button id="forgot" style="border:none;box-shadow:none;background:none;padding:0;color:var(--pri);text-decoration:underline">${t("forgot")}</button></div>`)+
+    (loginErr?`<div class="err" style="margin-top:8px">${esc(loginErr)}</div>`:"")+(authNote?`<div class="done" style="margin-top:8px">${esc(authNote)}</div>`:"")+`</div></div>`;
+}
+function verifyView(){
+  return `<div class="authwrap"><div class="card"><b>${t("verifyTitle")}</b><p class="mut">${t("verifyText")}</p><p><b class="raw">${esc(user.email||"")}</b></p><button class="p" id="iverified" style="width:100%">${t("iverified")}</button><div class="row" style="margin-top:10px;justify-content:flex-start"><button id="resend">${t("resend")}</button><button id="logout">${t("logout")}</button></div>`+
+    (loginErr?`<div class="err" style="margin-top:8px">${esc(loginErr)}</div>`:"")+(authNote?`<div class="done" style="margin-top:8px">${esc(authNote)}</div>`:"")+`</div></div>`;
+}
+const authMsg=c=>({"auth/email-already-in-use":t("eExists"),"auth/weak-password":t("eWeak"),"auth/invalid-email":t("eBad"),"auth/invalid-credential":t("eCreds"),"auth/wrong-password":t("eCreds"),"auth/user-not-found":t("eCreds"),"auth/too-many-requests":t("eMany")}[c]||t("eOther"));
+async function doLogin(){
+  loginErr="";authNote="";const em=($("#le").value||"").trim(),pw=$("#lp").value||"";
+  if(!em||!pw){loginErr=t("eCreds");render();return}
+  try{await signInWithEmailAndPassword(auth,em,pw)}catch(x){loginErr=authMsg(x.code);render()}
+}
+async function doRegister(){
+  loginErr="";authNote="";
+  const shopN=($("#rs").value||"").trim().slice(0,40),em=($("#re").value||"").trim(),pw=$("#rp").value||"";
+  if(!shopN){loginErr=t("eName");render();return}
+  if(pw.length<6){loginErr=t("eWeak");render();return}
+  pendingName=shopN;
+  try{const c=await createUserWithEmailAndPassword(auth,em,pw);try{await sendEmailVerification(c.user)}catch(e){console.error(e)}}
+  catch(x){loginErr=authMsg(x.code);render()}
+}
+async function doForgot(){
+  loginErr="";authNote="";const em=($("#le").value||"").trim();
+  if(!em){loginErr=t("eBad");render();return}
+  try{await sendPasswordResetEmail(auth,em);authNote=t("resetSent")}catch(x){loginErr=authMsg(x.code)}
+  render();
+}
+async function doResend(){loginErr="";authNote="";try{await sendEmailVerification(auth.currentUser);authNote=t("sentAgain")}catch(x){loginErr=authMsg(x.code)}render()}
+async function doVerified(){
+  loginErr="";authNote="";
+  try{
+    await auth.currentUser.reload();await auth.currentUser.getIdToken(true);user=auth.currentUser;
+    if(user.emailVerified){await ensureShop(user);resub()}else authNote=t("notYet");
+  }catch(x){loginErr=authMsg(x.code)}
+  render();
+}
+async function migrateLegacy(){
+  try{
+    const [m,tb,sh]=await Promise.all([getDocs(collection(db,"menu")),getDocs(collection(db,"tables")),getDoc(doc(db,"shop","info"))]);
+    const bt=writeBatch(db);
+    m.docs.forEach(d=>bt.set(shopDoc("menu",d.id),d.data()));
+    tb.docs.forEach(d=>bt.set(shopDoc("tables",d.id),d.data()));
+    await bt.commit();
+    if(sh.exists()){const x=sh.data();await updateDoc(doc(db,"shops",sid()),{name:String(x.name||"").slice(0,40),bio:String(x.bio||"").slice(0,300)})}
+    migrated=true;render();setTimeout(()=>{migrated=false;render()},3000);
+  }catch(e){err(e)}
+}
+let ownTab="home",menuSub="food",catFilter="all",SHOP={name:"",bio:""},shopSaved=false;
+function liveCard(o){
+  const k=FLOW.indexOf(o.status),nx=FLOW[k+1];
+  return `<div class="card"><div class="row"><b>${t("table")} ${esc(o.table)} · <span class="oid">#${esc(o.id.slice(-4))}</span></b><span class="tag">${t(o.status)}</span></div>`+
+    `<div>${o.items.map(i=>esc(nm(i.n))+" × "+i.q).join(", ")}</div><div class="mut">${total(o)} ${t("tk")}${o.note?" · 📝 "+esc(o.note):""}</div>`+
+    (o.payReq?`<div>💳 ${t("paid")}: <b>${esc(o.payReq)}</b></div>`:"")+
+    `<div class="row" style="margin-top:6px"><span>⏱️ <input type="number" min="1" max="90" value="${+o.eta||15}" data-eta="${esc(o.id)}" style="width:64px;display:inline"> ${t("min")}</span>`+
+    (nx?`<button class="p" data-next="${esc(o.id)}">${t(nx)} →</button>`:`<button class="p" data-close="${esc(o.id)}">${t("closeo")}</button>`)+`</div></div>`;
+}
+const ICON=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function navHtml(fresh){
+  const items=[["home",ICON('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),t("tabHome")],["orders",ICON('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),t("tabOrders")],["history",ICON('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),t("tabHistory")],["menu",ICON('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/>'),t("tabMenu")]];
+  return `<nav class="nav">`+items.map(([k,ic,lb])=>`<button data-ot="${k}" class="${ownTab===k?"on":""}"><span style="font-size:20px;position:relative">${ic}${k==="orders"&&fresh?`<i class="dot">${fresh}</i>`:""}</span><span>${lb}</span></button>`).join("")+`</nav>`;
+}
+function menuTab(){
+  const chips=[["food","🍲",t("subFood")],["tables","🪑",t("tables")],["settings","⚙️",t("subSettings")]];
+  let h=`<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">`+chips.map(([k,ic,lb])=>`<button data-ms="${k}" class="${menuSub===k?"on":""}">${lb}</button>`).join("")+`</div>`;
+  if(menuSub==="food")h+=menuEditor();
+  else if(menuSub==="tables")h+=tablesEditor();
+  else h+=`<h2>${t("subSettings")}</h2>`+themeCard()+`<div class="card"><div class="mut">${t("shoplbl")}</div><input id="sn" maxlength="40" value="${esc(SHOP.name)}" placeholder="Smart Serve"><div class="mut" style="margin-top:10px">${t("biolbl")}</div><textarea id="sb" rows="4" maxlength="300">${esc(SHOP.bio)}</textarea><div style="margin-top:10px;display:flex;align-items:center;gap:10px"><button class="p" id="saveshop">${t("save")}</button>${shopSaved?`<span class="done">${t("saved")}</span>`:""}</div></div>`+
+    `<div class="card"><div class="mut">📲 ntfy</div><div class="raw" style="word-break:break-all">${esc(SHOP.ntfy||"")}</div></div><p><button id="logout">${t("logout")}</button></p>`+((user&&user.email===LEGACY_EMAIL)?`<div class="card"><button id="migrate">${t("migrate")}</button>${migrated?` <span class="done">${t("migrated")}</span>`:""}</div>`:"");
+  return h;
+}
+function ownView(){
+  if(!user||user.isAnonymous)return authView();
+  if(!user.emailVerified)return verifyView();
+  const day0=new Date().setHours(0,0,0,0),today=orders.filter(o=>o.at>=day0);
+  const live=orders.filter(o=>o.status!=="Closed").sort((a,b)=>a.at-b.at);
+  const fresh=orders.filter(o=>o.status==="Received").length;
+  let h="";
+  if(ownTab==="home"){
+    h+=(soundOn?`<div class="card done">🔔 ${t("soundready")}</div>`:`<div class="card"><button class="p" id="sound">🔔 ${t("soundon")}</button><div class="mut" style="margin-top:6px">${t("soundnote")}</div></div>`);
+    h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">`+
+      `<div class="stat"><span class="mut">${t("statSales")}</span><b>${today.reduce((n,o)=>n+total(o),0)} ${t("tk")}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statOrders")}</span><b>${today.length}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statLive")}</span><b>${live.length}</b></div>`+
+      `<div class="stat"><span class="mut">${t("statTables")}</span><b>${TABLES.filter(x=>x.on).length}/${TABLES.length}</b></div></div>`;
+    h+=`<div class="row" style="margin:14px 0 8px"><b>${t("statLive")}</b>${live.length?`<button data-ot="orders" style="padding:4px 10px;font-size:13px">${t("seeall")} →</button>`:""}</div>`;
+    if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
+    live.slice(0,3).forEach(o=>{h+=`<div class="card row"><span>${t("table")} ${esc(o.table)} · ${o.items.map(i=>esc(nm(i.n))+"×"+i.q).join(", ")}</span><span class="tag">${t(o.status)}</span></div>`});
+    h+=topSellingHtml();
+  }else if(ownTab==="orders"){
+    h+=`<h2>${t("tabOrders")}</h2>`;
+    if(!live.length)h+=`<div class="card mut">${t("none")}</div>`;
+    live.forEach(o=>{h+=liveCard(o)});
+  }else if(ownTab==="history"){
+    h+=dailyHtml();
+  }else{
+    h+=menuTab();
+  }
+  return h+`<div style="height:84px"></div>`+navHtml(fresh);
+}
+
+function makeQR(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag(6,4).replace(/(<svg[^>]*>)/,'$1<rect width="100%" height="100%" fill="#fff"/>')}catch(e){return ""}}
+function tablesEditor(){
+  let h=`<h2>${t("tables")}</h2>`;
+  if(!MENU.length&&!TABLES.length)h+=`<div class="card"><button class="p" id="sample">${t("sample")}</button></div>`;
+  h+=`<div class="card"><div class="mut">${t("base")}</div><input id="tb" value="${esc(baseUrl)}"><div style="margin-top:8px"><button class="p" id="printall">🖨️ ${t("printall")}</button></div></div>`;
+  h+=TABLES.map(x=>`<div class="card"><div class="row"><div><b>${t("table")} ${esc(x.id)}</b> <span class="mut">${esc(x.seats)} ${t("seats")}${x.loc?" · "+esc(x.loc):""}</span> <span class="tag">${x.on?"✅":"⛔"}</span></div><div class="qty"><button data-qr="${esc(x.id)}">${t("qr")}</button><button data-ton="${esc(x.id)}">⏯</button><button data-tdel="${esc(x.id)}">🗑️</button></div></div>`+
+    (qrOpen===x.id?`<div style="text-align:center;margin-top:8px"><div class="qrbox" style="background:#fff;display:inline-block;padding:6px;border-radius:8px;width:200px;height:200px">${makeQR(tLink(x.id))}</div><div class="mut raw" style="word-break:break-all">${esc(tLink(x.id))}</div><button class="p" data-tdl="${esc(x.id)}">${t("dl")}</button> <button data-tprint="${esc(x.id)}">🖨️ ${t("prnt")}</button></div>`:"")+`</div>`).join("");
+  return h+`<div class="card"><b>${t("addt")}</b><div class="row" style="margin-top:6px"><input id="ts" type="number" min="1" placeholder="${t("seats")}"><input id="tl" placeholder="Indoor / Patio"><button class="p" id="tadd">${t("add")}</button></div></div>`;
+}
+function menuEditor(){
+  const cats=[...new Set(MENU.map(m=>m.c).filter(Boolean))];
+  const dl=`<datalist id="catlist">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
+  return dl+`<h2>${t("editmenu")}</h2>`+MENU.map(m=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;gap:12px"><div class="pic" style="width:56px;height:56px;font-size:26px">${pic(m,56)}</div><div><div style="font-weight:600">${esc(nm(m.n))}</div><div class="mut">${m.a===false?t("soldout"):t("avail")}</div></div></div><div class="qty"><input type="number" min="1" value="${+m.p}" data-mp="${esc(m.id)}" style="width:84px"><label class="btn">📷<input type="file" accept="image/*" data-mphoto="${esc(m.id)}" hidden></label><button data-mdel="${esc(m.id)}">🗑️</button></div></div><div class="row" style="margin-top:10px"><input list="catlist" value="${esc(m.c||"")}" placeholder="${t("catph")}" data-mc="${esc(m.id)}"><button data-mtog="${esc(m.id)}" style="white-space:nowrap">${m.a===false?t("markavail"):t("marksold")}</button></div></div>`).join("")+
+  `<div class="card"><b>${t("newitem")}</b><input id="nn" placeholder="${t("iname")}" style="margin:8px 0"><input id="nc" list="catlist" placeholder="${t("catph")}" style="margin-bottom:8px"><div class="row"><input id="ne" placeholder="🍕" style="width:70px"><label class="btn">${newImg?"✅":"📷"}<input type="file" accept="image/*" id="nf" hidden></label><input id="np" type="number" min="1" placeholder="${t("price")}"><button class="p" id="madd">${t("add")}</button></div></div>`;
+}
+const saveItem=m=>setDoc(shopDoc("menu",m.id),m).catch(err);
+function addItem(){
+  const n=$("#nn").value.trim().slice(0,40),p=Math.round(+$("#np").value),e=($("#ne").value.trim()||"🍽️").slice(0,4);
+  if(!n||!(p>0)||p>100000)return;
+  const c=($("#nc").value||"").trim().slice(0,24);
+  saveItem({id:"m"+Date.now(),n:{bn:n,en:n},p,e,o:MENU.length,...(c?{c}:{}),...(newImg?{img:newImg}:{})});
+  $("#nn").value="";$("#nc").value="";$("#np").value="";$("#ne").value="";newImg="";
+}
+function addTable(){
+  const s=Math.min(50,Math.max(1,Math.round(+$("#ts").value)||4)),l=($("#tl").value||"").trim().slice(0,20);
+  const id=String(Math.max(0,...TABLES.map(x=>+x.id||0))+1);
+  setDoc(shopDoc("tables",id),{id,seats:s,loc:l,on:true}).catch(err);
+  $("#ts").value="";$("#tl").value="";qrOpen=id;
+}
+function seed(){
+  SAMPLE.forEach((m,i)=>saveItem({...m,o:i}));
+  for(let i=1;i<=8;i++)setDoc(shopDoc("tables",String(i)),{id:String(i),seats:4,loc:"",on:true}).catch(err);
+}
+function dlQR(id){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([makeQR(tLink(id))],{type:"image/svg+xml"}));
+  a.download="table-"+id.replace(/[^0-9]/g,"")+"-qr.svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.7))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+// ---------- সবচেয়ে বেশি বিক্রি ----------
+let topRange="day";
+function topSellingHtml(){
+  const day0=new Date().setHours(0,0,0,0);
+  const src=topRange==="day"?orders.filter(o=>o.at>=day0):orders;
+  const m={};
+  src.forEach(o=>o.items.forEach(i=>{const e=m[i.id]||(m[i.id]={n:i.n,q:0,r:0});e.q+=i.q;e.r+=i.p*i.q}));
+  const list=Object.values(m).sort((a,b)=>b.q-a.q).slice(0,5);
+  return `<h2>${t("topsell")}</h2><div class="card"><div style="margin-bottom:8px"><button class="${topRange==="day"?"on":""}" data-range="day">${t("today2")}</button> <button class="${topRange==="all"?"on":""}" data-range="all">${t("alltime")}</button></div>`+
+  (list.length?list.map((e,j)=>`<div class="row" style="padding:4px 0"><span>${j+1}. ${esc(nm(e.n))}</span><b>${e.q} ${t("pcs")} · ${e.r} ${t("tk")}</b></div>`).join(""):`<div class="mut">${t("nosales")}</div>`)+`</div>`;
+}
+
+// ---------- প্রতিদিনের হিসাব ----------
+let openDay="",daysShown=14;
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dayLabel(k){const[y,m,d]=k.split("-").map(Number);try{return new Date(y,m-1,d).toLocaleDateString(LOC[lang],{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return k}}
+const hm=ts=>{try{return new Date(ts).toLocaleTimeString(LOC[lang],{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const ask=(k,n)=>window.confirm(t(k).replace("{n}",n));
+async function delOrders(list){
+  try{for(let i=0;i<list.length;i+=400){const bt=writeBatch(db);list.slice(i,i+400).forEach(o=>bt.delete(shopDoc("orders",o.id)));await bt.commit()}}catch(e){err(e)}
+}
+let weeksShown=4;
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+function dailyHtml(){
+  const loc=LOC[lang];
+  const fmt=(d,y)=>{try{return d.toLocaleDateString(loc,y?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})}catch(e){return ""}};
+  const wd=d=>{try{return d.toLocaleDateString(loc,{weekday:"short"})}catch(e){return ""}};
+  const days={};
+  orders.forEach(o=>{
+    const k=dayKey(o.at),e=days[k]||(days[k]={n:0,r:0,items:{},list:[]});
+    e.n++;e.r+=total(o);e.list.push(o);
+    o.items.forEach(i=>{const x=e.items[i.id]||(e.items[i.id]={n:i.n,q:0,r:0});x.q+=i.q;x.r+=i.p*i.q});
+  });
+  const keys=Object.keys(days).sort();
+  let h=`<h2>${t("daily")}</h2>`;
+  if(!keys.length)return h+`<div class="card mut">${t("none")}</div>`;
+  const mk=dayKey(Date.now()).slice(0,7);let mn=0,mr=0;
+  keys.filter(k=>k.startsWith(mk)).forEach(k=>{mn+=days[k].n;mr+=days[k].r});
+  h+=`<div class="card row"><span>${t("thismonth")}</span><b>${mn} ${t("orders")} · ${mr} ${t("tk")}</b></div>`;
+  const now=weekStart(new Date()),[oy,om,od]=keys[0].split("-").map(Number),oldest=weekStart(new Date(oy,om-1,od));
+  const totalWeeks=Math.max(1,Math.round((now-oldest)/(7*864e5))+1);
+  for(let w=0;w<Math.min(weeksShown,totalWeeks);w++){
+    const st=new Date(now);st.setDate(st.getDate()-7*w);
+    const cols=[];let wn=0,wr=0,max=0;
+    for(let i=0;i<7;i++){
+      const d=new Date(st);d.setDate(st.getDate()+i);
+      const k=dayKey(d.getTime()),e=days[k]||{n:0,r:0,items:{},list:[]};
+      cols.push({d,k,e});wn+=e.n;wr+=e.r;max=Math.max(max,e.r);
+    }
+    h+=`<div class="card"><div class="row"><b>${w===0?t("thisweek")+" · ":""}${fmt(cols[0].d)} – ${fmt(cols[6].d,true)}</b></div><div class="row" style="margin:2px 0 8px"><span class="mut">${wn} ${t("orders")}</span><b>${wr} ${t("tk")}</b></div>`+
+      `<div style="display:flex;gap:2px;align-items:flex-end">`+
+      cols.map(c=>{
+        const sel=openDay===c.k,bh=max?Math.round(c.e.r/max*80):0;
+        return `<button data-day="${c.k}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;border:none;background:none;padding:0;height:128px"><span style="font-size:10px;color:var(--mut)">${c.e.r||""}</span><div style="width:70%;height:${bh}px;min-height:3px;border-radius:4px;background:${c.e.r?"var(--pri)":"var(--bd)"};opacity:${sel||!c.e.r?1:.5}"></div><span class="mut" style="font-size:11px">${esc(wd(c.d))}</span><span style="font-size:12px;${sel?"font-weight:700;color:var(--pri)":""}">${c.d.getDate()}</span></button>`;
+      }).join("")+`</div>`;
+    const sel=cols.find(c=>c.k===openDay);
+    if(sel){
+      h+=`<div style="border-top:1px solid var(--bd);margin-top:8px;padding-top:8px"><div class="row"><b>${esc(dayLabel(sel.k))}</b><span>${sel.e.n} ${t("orders")} · <b>${sel.e.r} ${t("tk")}</b></span></div>`;
+      if(!sel.e.n)h+=`<div class="mut" style="margin-top:4px">${t("nosaleday")}</div>`;
+      else h+=Object.values(sel.e.items).sort((a,b)=>b.q-a.q).map(x=>`<div class="row mut" style="padding-top:4px"><span>${esc(nm(x.n))}</span><span>${x.q} ${t("pcs")} · ${x.r} ${t("tk")}</span></div>`).join("")+
+        `<div class="mut" style="margin-top:10px">${t("orderlist")}</div>`+
+        sel.e.list.sort((a,b)=>a.at-b.at).map(o=>`<div class="row" style="padding:4px 0;gap:6px"><span class="mut" style="font-size:12px">${hm(o.at)} · ${t("table")} ${esc(o.table)} · ${o.items.map(i=>esc(nm(i.n))+"×"+i.q).join(", ")}</span><span style="white-space:nowrap"><b>${total(o)}</b> <button data-odel="${esc(o.id)}" style="padding:2px 8px">🗑️</button></span></div>`).join("")+
+        `<div style="margin-top:8px"><button data-ddel="${sel.k}">🗑️ ${t("delday")}</button></div>`;
+      h+=`</div>`;
+    }else if(w===0)h+=`<div class="mut" style="font-size:12px;margin-top:6px">${t("tapbar")}</div>`;
+    h+=`</div>`;
+  }
+  if(totalWeeks>weeksShown)h+=`<button id="moredays">${t("morew")}</button>`;
+  return h+`<p><button id="delall">🗑️ ${t("delall")}</button></p>`;
+}
+
+// ---------- QR কার্ড প্রিন্ট ----------
+let shopName="Smart Serve";
+try{shopName=localStorage.getItem("shopName")||"Smart Serve"}catch(e){}
+function printCards(ids){
+  const list=TABLES.filter(x=>x.on&&(!ids||ids.includes(x.id)));
+  if(!list.length)return;
+  $("#printarea").innerHTML=list.map(x=>`<div class="pcard"><div class="pname">${esc(SHOP.name||"Smart Serve")}</div><div class="pqr">${makeQR(tLink(x.id))}</div><div class="ptable">টেবিল ${esc(x.id)} · Table ${esc(x.id)}</div><div class="pnote">স্ক্যান করে মেনু দেখুন ও অর্ডার করুন<br>Scan to view the menu &amp; order</div></div>`).join("");
+  window.print();
+}
+
+// ---------- ফোনে নোটিফিকেশন (ntfy) ----------
+function notifyOwner(o){
+  if(!SHOP.ntfy)return;
+  try{
+    fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({topic:SHOP.ntfy,title:"🍽️ নতুন অর্ডার: টেবিল "+o.table,message:total(o)+" টাকা · "+o.items.reduce((n,i)=>n+i.q,0)+" আইটেম",priority:4,tags:["bell"]})}).catch(()=>{});
+  }catch(e){}
+}
+
+// ---------- নতুন অর্ডারের আওয়াজ ----------
+let audioCtx=null,soundOn=false,seen=null,wake=null;
+async function lockScreen(){if(navigator.wakeLock){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}}
+async function enableSound(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();soundOn=true;beep();await lockScreen();
+  }catch(e){console.error(e)}
+  render();
+}
+function beep(){
+  if(audioCtx){[0,0.3,0.6].forEach(d=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t0=audioCtx.currentTime+d;
+    o.type="sine";o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.6,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
+    o.start(t0);o.stop(t0+0.25);
+  })}
+  try{navigator.vibrate&&navigator.vibrate([250,120,250,120,250])}catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(soundOn&&document.visibilityState==="visible")lockScreen()});
+
+// ---------- হোটেলের নাম ও বায়ো সেভ ----------
+async function saveShop(){
+  const name=($("#sn").value||"").trim().slice(0,40),bio=($("#sb").value||"").trim().slice(0,300);
+  try{await updateDoc(doc(db,"shops",sid()),{name,bio});shopSaved=true;render();setTimeout(()=>{shopSaved=false;render()},2500)}catch(e){err(e)}
+}
+
+// ---------- বাংলা অঙ্ক ----------
+const BN_DIG="০১২৩৪৫৬৭৮৯";
+function bnDigits(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[0-9]/.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest(".oid,.raw,textarea,script,style"))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[0-9]/g,d=>BN_DIG[d])});
+}
+
+// ---------- স্ক্রিন আঁকা ----------
+const FIELDS=["note","nn","nc","ne","np","ts","tl","le","lp","sn","sb","rs","re","rp"];
+function render(){
+  const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea"))return;
+  $("#lang").value=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.lang=lang;
+  $("#shopname").textContent=(mode==="cust"&&SHOP.name)?SHOP.name:"Smart Serve";
+  const bioEl=$("#bio");bioEl.innerHTML='<div class="bf"><div class="bi"></div></div>';bioEl.querySelector(".bi").textContent=SHOP.bio||"";bioEl.style.display=(mode==="cust"&&SHOP.bio)?"block":"none";
+  document.querySelector(".tabs").style.display=ownerHere()?"":"none";
+  if(!isOwner())document.title=(mode==="cust"&&SHOP.name)?SHOP.name:"Smart Serve";
+  $("#tc").textContent=t("cust");$("#to").textContent=t("own");
+  $("#tc").className=mode==="cust"?"on":"";$("#to").className=mode==="own"?"on":"";
+  const keep=FIELDS.map(i=>{const el=$("#"+i);return el?el.value:null});
+  document.querySelectorAll("body > .nav, body > .cartbar").forEach(e=>e.remove());
+  $("#app").innerHTML=(user?(mode==="cust"?custView():ownView()):(custShop?`<div class="mut">${t("wait")}</div>`:authView()))+((lastErr&&!(mode==="cust"&&cartItems().length))?`<p class="err">${esc(lastErr)}</p>`:"");
+  if(lang==="bn")bnDigits($("#app"));
+  document.querySelectorAll("#app .nav, #app .cartbar").forEach(e=>document.body.appendChild(e));
+  FIELDS.forEach((i,j)=>{if(keep[j]!==null&&$("#"+i))$("#"+i).value=keep[j]});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="tc")mode="cust";else if(b.id==="to")mode="own";
+  else if(b.id==="send")return place();
+  else if(b.id==="login"){doLogin();return}
+  else if(b.id==="register"){doRegister();return}
+  else if(b.id==="forgot"){doForgot();return}
+  else if(b.id==="iverified"){doVerified();return}
+  else if(b.id==="resend"){doResend();return}
+  else if(b.id==="migrate"){migrateLegacy();return}
+  else if(d.atab){authTab=d.atab;loginErr="";authNote=""}
+  else if(d.eye){showPw=!showPw;if(document.activeElement)document.activeElement.blur()}
+  else if(d.cart){cartOpen=!cartOpen;if(document.activeElement)document.activeElement.blur()}
+  else if(d.tm){THEME.mode=d.tm;saveTheme();return}
+  else if(d.ta){THEME.accent=d.ta;saveTheme();return}
+  else if(d.tp){if(d.tp==="custom"&&!safeBig(THEME.img))return;THEME.preset=d.tp;saveTheme();return}
+  else if(b.id==="sound")return enableSound();
+  else if(b.id==="saveshop")return saveShop();
+  else if(b.id==="logout"){signOut(auth);mode=custShop?"cust":"own";return}
+  else if(b.id==="sample")return seed();
+  else if(b.id==="madd")return addItem();
+  else if(b.id==="tadd")return addTable();
+  else if(d.d){const[i,n]=d.d.split(":");cart[i]=Math.max(0,(cart[i]||0)+ +n);if(!cart[i])delete cart[i]}
+  else if(d.next){const o=orders.find(x=>x.id===d.next);return setO(o,{status:FLOW[FLOW.indexOf(o.status)+1]})}
+  else if(d.close)return setO({id:d.close},{status:"Closed"});
+  else if(d.pay){const[i,p]=d.pay.split(":");return setO({id:i},{payReq:p})}
+  else if(d.mtog){const m=MENU.find(x=>x.id===d.mtog);if(m)return saveItem({...m,a:m.a===false})}
+  else if(d.mdel)return deleteDoc(shopDoc("menu",d.mdel)).catch(err);
+  else if(d.range){topRange=d.range}
+  else if(d.ot){ownTab=d.ot;window.scrollTo(0,0)}
+  else if(d.cat){catFilter=d.cat}
+  else if(d.ms){menuSub=d.ms}
+  else if(d.day){openDay=openDay===d.day?"":d.day}
+  else if(b.id==="moredays"){weeksShown+=4}
+  else if(d.odel){const o=orders.find(x=>x.id===d.odel);if(o&&ask("confone",total(o)))delOrders([o]);return}
+  else if(d.ddel){const l=orders.filter(o=>dayKey(o.at)===d.ddel);if(l.length&&ask("confday",l.length))delOrders(l);return}
+  else if(b.id==="delall"){if(orders.length&&ask("confall",orders.length)&&ask("confall2",orders.length))delOrders(orders.slice());return}
+  else if(d.qr)qrOpen=qrOpen===d.qr?"":d.qr;
+  else if(d.ton){const x=TABLES.find(y=>y.id===d.ton);if(x)return updateDoc(shopDoc("tables",x.id),{on:!x.on}).catch(err)}
+  else if(d.tdel)return deleteDoc(shopDoc("tables",d.tdel)).catch(err);
+  else if(d.tdl)return dlQR(d.tdl);
+  else if(d.tprint){printCards([d.tprint]);return}
+  else if(b.id==="printall"){printCards(null);return}
+  render();
+});
+document.addEventListener("change",e=>{
+  const el=e.target,d=el.dataset;
+  if(el.id==="lang"){lang=el.value;try{localStorage.setItem("lang",lang)}catch(e){}el.blur();render();return}
+  if(el.id==="themefile"){const f=el.files[0];el.blur();if(f)pickThemeImage(f);return}
+  if(el.id==="bright"){THEME.bright=+el.value;el.blur();saveTheme();return}
+  if(el.id==="uib"){THEME.ui=+el.value;el.blur();saveTheme();return}
+  if(d.mc){const m=MENU.find(x=>x.id===d.mc);if(m){const c=el.value.trim().slice(0,24),m2={...m};if(c)m2.c=c;else delete m2.c;el.blur();saveItem(m2)}return}
+  if(el.type==="file"){const f=el.files[0];el.blur();if(!f)return;
+    shrink(f).then(u=>{if(d.mphoto){const m=MENU.find(x=>x.id===d.mphoto);if(m)saveItem({...m,img:u})}else{newImg=u;render()}}).catch(err);return}
+  if(el.id==="rn"){shopName=el.value.trim().slice(0,40)||"Smart Serve";try{localStorage.setItem("shopName",shopName)}catch(e){}el.blur();render();return}
+  if(el.id==="tb"){baseUrl=el.value.trim().split("#")[0].split("?")[0]||baseUrl;el.blur();render();return}
+  if(el.id==="tsel"){myTable=el.value;render();return}
+  if(d.eta){const v=Math.min(90,Math.max(1,Math.round(+el.value)||1));el.blur();setO({id:d.eta},{eta:v});return}
+  if(d.mp){const m=MENU.find(x=>x.id===d.mp);if(m){el.blur();saveItem({...m,p:Math.min(100000,Math.max(1,Math.round(+el.value)||m.p))})}}
+});
+document.addEventListener("input",e=>{if(e.target.id==="note")noteText=e.target.value;if(e.target.id==="uib"){THEME.ui=+e.target.value;applyTheme();const uv=$("#uv");if(uv)uv.textContent=e.target.value+"%"}if(e.target.id==="bright"){THEME.bright=+e.target.value;applyTheme();const bv=$("#bv");if(bv)bv.textContent=e.target.value+"%"}});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#table(\d+)$/);if(m){myTable=m[1];if(custShop||ownerHere())mode="cust";render()}});
+render();
+</script>
+</body>
+</html>
