@@ -125,43 +125,6 @@ input[type=range]{padding:0;border:none;background:none;box-shadow:none;accent-c
   .pqr{width:55mm;height:55mm;margin:5mm auto}.pqr svg{width:100%;height:100%;display:block}
   .ptable{font-size:22px;font-weight:700}.pnote{font-size:12px;margin-top:4px;line-height:1.5}
 }
-
-/* ===== SMART SERVE: NEON PURPLE + GLOSSY FOOD THEME ===== */
-:root,
-:root[data-theme="light"],
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --page:radial-gradient(ellipse at 12% 12%,rgba(111,36,255,.22),transparent 34%),radial-gradient(ellipse at 92% 38%,rgba(26,105,255,.16),transparent 32%),linear-gradient(180deg,#10051f 0%,#090313 100%);
-  --card:linear-gradient(145deg,rgba(35,13,67,.98),rgba(13,7,31,.99));
-  --field:#160b2d;--tx:#F8F2FF;--mut:#C3B1E6;--bd:rgba(180,112,255,.34);
-  --ink:#A855F7;--sh:#090313;--pri:#B78BFF;--price:#FFD84D;--ok:#43F39A;
-  --ph:#9C8AB8;--h1g:linear-gradient(180deg,#FFF2B0,#E9B83D);
-  --shine:linear-gradient(180deg,#B43CFF 0%,#7624D8 52%,#42118C 100%);
-  --gold:linear-gradient(145deg,#FFF0A6 0%,#F8D45A 48%,#C78A16 100%);
-  --edge:linear-gradient(135deg,#7B2CFF 0%,#D65CFF 24%,#FFF0A6 42%,#A63DFF 66%,#4B16A8 100%);
-  --hi:rgba(255,255,255,.22);--lo:rgba(0,0,0,.48);
-}
-body{background:var(--page)!important;background-attachment:fixed!important;color:var(--tx)}
-#bgimg{opacity:.28}
-.menugrid{gap:13px;filter:drop-shadow(0 7px 12px rgba(117,35,255,.34)) drop-shadow(0 0 5px rgba(159,65,255,.18))}
-.item{background:linear-gradient(135deg,#8C35FF 0%,#D45BFF 22%,#FFE68A 38%,#8C35FF 62%,#42118C 100%);filter:drop-shadow(0 0 5px rgba(170,65,255,.72));transition:filter .2s ease,transform .2s ease}
-.item::before{background:radial-gradient(ellipse at 50% 25%,rgba(137,55,255,.28),transparent 58%),linear-gradient(155deg,rgba(39,14,76,.99),rgba(12,6,29,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -8px 18px rgba(0,0,0,.32)}
-.item::after{background:radial-gradient(circle,#fff 0 20%,#FDE68A 45%,#C56BFF 78%);filter:drop-shadow(0 0 5px #D98BFF)}
-.item .pic{height:112px;border:2px solid rgba(224,185,255,.9);border-radius:16px;background:radial-gradient(ellipse at 50% 82%,rgba(255,211,85,.34),transparent 38%),radial-gradient(ellipse at 50% 42%,rgba(177,88,255,.48),transparent 68%),linear-gradient(145deg,#DCC4FF 0%,#8C62C8 48%,#E8C96A 100%);box-shadow:0 0 0 2px rgba(146,65,255,.35),0 0 13px rgba(173,75,255,.65),inset 0 2px 10px rgba(255,255,255,.45);}
-.item .pic img{object-fit:cover;filter:saturate(1.12) contrast(1.04)}
-.nm{color:#FFF9FF;text-shadow:0 1px 7px rgba(174,93,255,.3)}
-.price{color:#FFD84D;text-shadow:0 0 9px rgba(255,203,56,.28)}
-.av{color:#A8FFC9}
-.qty .rnd{border:1px solid rgba(207,151,255,.8);background:linear-gradient(180deg,#281044,#120820);color:#FFF;box-shadow:0 0 9px rgba(173,75,255,.32),inset 0 1px 0 rgba(255,255,255,.2)}
-.qty .rnd.pl{border:1px solid #58FFC0;background:linear-gradient(180deg,#20F39A,#07864F 58%,#045A38);box-shadow:0 0 12px rgba(28,255,158,.48),inset 0 1px 0 rgba(255,255,255,.48)}
-button.p,button.on,.tabs button.on,.seg button.on{background:linear-gradient(180deg,#B43CFF 0%,#7624D8 55%,#42118C 100%) padding-box,var(--edge) border-box;box-shadow:0 0 12px rgba(158,61,255,.38),inset 0 1px 0 rgba(255,255,255,.42)}
-.tabs,.seg,.tagline,.hasimg .brand,.hasimg h2{box-shadow:0 0 12px rgba(148,55,255,.22),inset 0 1px 0 rgba(255,255,255,.15)}
-.card,.stat{filter:drop-shadow(0 5px 10px rgba(113,38,255,.22))}
-.card::before{background:linear-gradient(145deg,rgba(39,14,76,.99),rgba(12,6,29,.99))}
-.stat::before{background:linear-gradient(145deg,#FFF0A6,#F8D45A 48%,#C78A16)}
-@media (hover:hover){.item:hover{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(184,76,255,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}}
-@media (prefers-reduced-motion:reduce){.item{transition:none}}
-
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
@@ -287,13 +250,13 @@ const ACCENTS={
   amber:{pri:"#C2570C",priD:"#FFB877",sw:"#E0701C",ea:"#E0701C",eb:"#F59E3B",ec:"#8C3E07",shine:"linear-gradient(180deg,#F58A2B 0%,#C2570C 55%,#8C3E07 100%)",h1g:"linear-gradient(180deg,#F59E3B,#7A3305)"},
   rose:{pri:"#B0306F",priD:"#FF9CC8",sw:"#D0458A",ea:"#D0458A",eb:"#E56AA7",ec:"#7E1E4D",shine:"linear-gradient(180deg,#E0549A 0%,#B0306F 55%,#7E1E4D 100%)",h1g:"linear-gradient(180deg,#E56AA7,#6B1740)"}
 };
-const DEF_THEME={mode:"dark",preset:"none",img:"",bright:100,accent:"purple",ui:100};
+const DEF_THEME={mode:"light",preset:"none",img:"",bright:100,accent:"purple",ui:100};
 const edgeOf=A=>`linear-gradient(135deg,${A.ea} 0%,${A.eb} 20%,#FFF3B0 36%,#F7D774 46%,#C9921A 58%,${A.ea} 76%,${A.ec} 100%)`;
 let THEME={...DEF_THEME};
 const safeBig=x=>typeof x==="string"&&x.startsWith("data:image/jpeg;base64,")&&x.length<760000&&/^[A-Za-z0-9+\/=:;,]+$/.test(x);
 const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){
-  const em="dark"; // Neon design is intentionally locked to dark mode
+  const em=THEME.mode==="auto"?((mq&&mq.matches)?"dark":"light"):THEME.mode;
   document.documentElement.dataset.theme=em==="dark"?"dark":"light";
   const A=ACCENTS[THEME.accent]||ACCENTS.purple,rs=document.documentElement.style;
   rs.setProperty("--edge",edgeOf(A));
@@ -353,7 +316,7 @@ function resub(){
   unsubs.push(onSnapshot(doc(db,"shops",sid()),s=>{shopLoaded=true;shopExists=s.exists();SHOP=s.exists()?{name:"",bio:"",ntfy:"",...s.data()}:{name:"",bio:"",ntfy:""};render()},()=>{}));
   unsubs.push(onSnapshot(shopDoc("settings","theme"),s=>{
     const d=s.exists()?s.data():{};
-    THEME={mode:"dark",preset:typeof d.preset==="string"?d.preset:"none",img:safeBig(d.img)?d.img:"",bright:Number.isFinite(+d.bright)?+d.bright:100,accent:ACCENTS[d.accent]?d.accent:"purple",ui:Number.isFinite(+d.ui)?Math.min(130,Math.max(50,+d.ui)):100};
+    THEME={mode:["light","dark","auto"].includes(d.mode)?d.mode:"light",preset:typeof d.preset==="string"?d.preset:"none",img:safeBig(d.img)?d.img:"",bright:Number.isFinite(+d.bright)?+d.bright:100,accent:ACCENTS[d.accent]?d.accent:"purple",ui:Number.isFinite(+d.ui)?Math.min(130,Math.max(50,+d.ui)):100};
     applyTheme();render();
   },()=>{}));
   if(!user||(!user.isAnonymous&&!isOwner()))return;
